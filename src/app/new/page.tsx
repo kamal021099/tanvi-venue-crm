@@ -34,9 +34,9 @@ function NewBooking() {
   const [date, setDate] = useState(params.get("date") ?? enquiry?.eventDate ?? ymd(addDays(new Date(), 14)));
   const [slot, setSlot] = useState<Slot>((params.get("slot") as Slot) ?? enquiry?.slot ?? "evening");
   const [hallId, setHallId] = useState(params.get("hall") ?? halls[0]?.id ?? "");
-  const [packageId, setPackageId] = useState(packages[0]?.id ?? "");
-  const [guests, setGuests] = useState(String(enquiry?.guests ?? 250));
-  const [chosenExtras, setChosenExtras] = useState<string[]>([]);
+  const [packageId, setPackageId] = useState(params.get("pkg") ?? packages[0]?.id ?? "");
+  const [guests, setGuests] = useState(params.get("guests") ?? String(enquiry?.guests ?? 250));
+  const [chosenExtras, setChosenExtras] = useState<string[]>(() => params.get("extras")?.split(",").filter(Boolean) ?? []);
   const [discountPct, setDiscountPct] = useState("0");
   const [gstOn, setGstOn] = useState(settings.gstOnByDefault);
   const [saved, setSaved] = useState<string | null>(null);
@@ -58,7 +58,7 @@ function NewBooking() {
         packageName: pkg?.name ?? null,
         pricePerPlate: pkg?.pricePerPlate ?? 0,
         plates,
-        extras: extras.filter((e) => chosenExtras.includes(e.id)).map((e) => ({ ...e })),
+        extras: extras.filter((e) => chosenExtras.includes(e.id)).map(({ id, name, price }) => ({ id, name, price })),
         discountPct: discount,
         gstOn,
         gstRatePct: settings.gstRatePct,
@@ -130,6 +130,9 @@ function NewBooking() {
     <div className="pb-24">
       <h1 className="mt-3 font-serif text-xl font-semibold">New quote & hold</h1>
       {enquiry && <p className="text-sm text-ink-soft">From enquiry: {enquiry.name}</p>}
+      {params.get("hall") && params.get("guests") && (
+        <p className="mt-1 rounded-xl bg-marigold/20 p-2 text-sm text-ink">Filled in from the client&apos;s showcase selection. Add their name and number.</p>
+      )}
 
       <SectionTitle>Client</SectionTitle>
       <Card className="space-y-3">
@@ -229,9 +232,9 @@ function NewBooking() {
         {pkg && <p className="text-xs text-ink-soft">{pkg.items.join(" · ")}</p>}
       </Card>
 
-      <SectionTitle>Extras</SectionTitle>
+      <SectionTitle>Decor & add-ons</SectionTitle>
       <Card className="space-y-2">
-        {extras.map((e) => (
+        {[...extras].sort((a, b) => a.category.localeCompare(b.category)).map((e) => (
           <label key={e.id} className="flex items-center justify-between gap-3 text-sm">
             <span className="flex items-center gap-2">
               <input

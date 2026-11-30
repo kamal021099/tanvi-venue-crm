@@ -24,14 +24,29 @@ export interface Venue {
   gstin: string;
 }
 
-export interface Hall {
+/** Placeholder artwork shown until the owner uploads real photos. */
+export interface Art {
+  from: string;
+  to: string;
+  icon: "hall" | "lawn" | "stage" | "mandap" | "entry" | "lights" | "food" | "music" | "dhol" | "power" | "car" | "camera";
+}
+
+export interface Showcase {
+  description: string;
+  art: Art;
+  /** IDs of photos stored in the browser (IndexedDB). */
+  photos: string[];
+}
+
+export interface Hall extends Showcase {
   id: string;
   name: string;
   capacity: number;
   slotPrices: Record<Slot, number>;
+  highlights: string[];
 }
 
-export interface MenuPackage {
+export interface MenuPackage extends Showcase {
   id: string;
   name: string;
   pricePerPlate: number;
@@ -39,10 +54,13 @@ export interface MenuPackage {
   items: string[];
 }
 
-export interface Extra {
+export type ExtraCategory = "decor" | "addon";
+
+export interface Extra extends Showcase {
   id: string;
   name: string;
   price: number;
+  category: ExtraCategory;
 }
 
 export interface Settings {

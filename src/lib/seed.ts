@@ -29,12 +29,20 @@ export const seedHalls: Hall[] = [
     name: "Rajmahal Hall",
     capacity: 400,
     slotPrices: { morning: 45000, evening: 65000, fullDay: 95000 },
+    description: "Air-conditioned banquet hall with chandeliers, a raised stage and a separate dining area.",
+    highlights: ["Fully AC", "Up to 400 guests", "2 bridal rooms", "Parking for 80 cars"],
+    art: { from: "#8a1c2b", to: "#e8a317", icon: "hall" },
+    photos: [],
   },
   {
     id: "hall_lawn",
     name: "Moti Bagh Lawn",
     capacity: 900,
     slotPrices: { morning: 60000, evening: 90000, fullDay: 140000 },
+    description: "Open-air lawn for big weddings, with space for a mandap, buffet counters and a baraat entry.",
+    highlights: ["Open lawn", "Up to 900 guests", "Baraat entry path", "Parking for 200 cars"],
+    art: { from: "#1f6b45", to: "#c7d36f", icon: "lawn" },
+    photos: [],
   },
 ];
 
@@ -45,6 +53,9 @@ export const seedPackages: MenuPackage[] = [
     pricePerPlate: 650,
     minPlates: 150,
     items: ["2 starters", "Paneer + 2 sabzi", "Dal makhani", "Rice, roti", "1 sweet"],
+    description: "A simple, filling vegetarian spread for smaller functions.",
+    art: { from: "#b9873a", to: "#f3dfb4", icon: "food" },
+    photos: [],
   },
   {
     id: "pkg_gold",
@@ -52,6 +63,9 @@ export const seedPackages: MenuPackage[] = [
     pricePerPlate: 900,
     minPlates: 200,
     items: ["4 starters", "Chaat counter", "Paneer + 3 sabzi", "Dal, rice, breads", "2 sweets", "Mocktails"],
+    description: "Our most booked menu, with a live chaat counter and welcome mocktails.",
+    art: { from: "#c2571a", to: "#f6c86b", icon: "food" },
+    photos: [],
   },
   {
     id: "pkg_royal",
@@ -59,15 +73,23 @@ export const seedPackages: MenuPackage[] = [
     pricePerPlate: 1250,
     minPlates: 250,
     items: ["6 starters", "Live chaat + pasta", "Shahi paneer + 4 sabzi", "Dal, biryani, breads", "3 sweets + kulfi", "Mocktails"],
+    description: "A grand wedding feast with live counters, biryani and a kulfi cart.",
+    art: { from: "#6b1630", to: "#d9a441", icon: "food" },
+    photos: [],
   },
 ];
 
 export const seedExtras: Extra[] = [
-  { id: "ext_stage", name: "Stage + floral decor", price: 35000 },
-  { id: "ext_mandap", name: "Mandap decor", price: 25000 },
-  { id: "ext_dj", name: "DJ + sound (5 hrs)", price: 18000 },
-  { id: "ext_lights", name: "Fairy lights + entry gate", price: 12000 },
-  { id: "ext_genset", name: "Generator backup", price: 8000 },
+  { id: "ext_stage", name: "Royal stage + floral decor", price: 35000, category: "decor", description: "Carved backdrop, velvet sofa and fresh marigold and rose garlands.", art: { from: "#8a1c2b", to: "#f2b6a0", icon: "stage" }, photos: [] },
+  { id: "ext_pastel", name: "Pastel floral stage", price: 42000, category: "decor", description: "Soft pink and white flowers with a modern arch, popular for receptions.", art: { from: "#d97a9a", to: "#fbe3ea", icon: "stage" }, photos: [] },
+  { id: "ext_mandap", name: "Traditional mandap", price: 25000, category: "decor", description: "Four-pillar mandap with marigold strings, kalash and havan setup.", art: { from: "#c2571a", to: "#f6d36b", icon: "mandap" }, photos: [] },
+  { id: "ext_entry", name: "Grand entry gate", price: 18000, category: "decor", description: "Flower-covered entry arch and welcome board with the couple's names.", art: { from: "#9c2b5c", to: "#f0a35e", icon: "entry" }, photos: [] },
+  { id: "ext_lights", name: "Fairy light canopy", price: 12000, category: "decor", description: "Warm string lights over the lawn or dining area.", art: { from: "#2b2350", to: "#e8c36b", icon: "lights" }, photos: [] },
+  { id: "ext_dj", name: "DJ + sound (5 hrs)", price: 18000, category: "addon", description: "DJ with dance floor lights and sound for up to 900 guests.", art: { from: "#3b1f6b", to: "#c86bd6", icon: "music" }, photos: [] },
+  { id: "ext_dhol", name: "Dhol players (2)", price: 6000, category: "addon", description: "Two dhol players for the baraat and entry.", art: { from: "#a3361d", to: "#f2a65a", icon: "dhol" }, photos: [] },
+  { id: "ext_photo", name: "Photo booth corner", price: 9000, category: "addon", description: "Decorated selfie corner with props.", art: { from: "#1d4f73", to: "#8fd0e8", icon: "camera" }, photos: [] },
+  { id: "ext_valet", name: "Valet parking", price: 7000, category: "addon", description: "4 valet attendants for the evening.", art: { from: "#33403f", to: "#9fb3ad", icon: "car" }, photos: [] },
+  { id: "ext_genset", name: "Generator backup", price: 8000, category: "addon", description: "Full power backup for the event.", art: { from: "#4a4a2a", to: "#d6d06b", icon: "power" }, photos: [] },
 ];
 
 export const seedSettings: Settings = {
@@ -142,7 +164,7 @@ function buildBookings(today: Date): { bookings: Booking[]; payments: Payment[] 
         packageName: pkg?.name ?? null,
         pricePerPlate: pkg?.pricePerPlate ?? 0,
         plates: r.plates,
-        extras: seedExtras.filter((e) => r.extras.includes(e.id)).map((e) => ({ ...e })),
+        extras: seedExtras.filter((e) => r.extras.includes(e.id)).map(({ id, name, price }) => ({ id, name, price })),
         discountPct: r.discount,
         gstOn: false,
         gstRatePct: seedSettings.gstRatePct,

@@ -150,7 +150,9 @@ export const useStore = create<State & Actions>()(
     {
       name: "venue-demo-v1",
       storage: createJSONStorage(() => localStorage),
-      version: 1,
+      version: 2,
+      // Demo only: when the data shape changes, start again from fresh mock data.
+      migrate: (persisted) => ({ ...fresh(), role: (persisted as Partial<State>)?.role ?? "owner" }) as State & Actions,
     },
   ),
 );

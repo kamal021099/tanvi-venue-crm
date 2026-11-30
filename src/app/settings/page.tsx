@@ -1,12 +1,15 @@
 "use client";
 
 import { Lock, Plus, RotateCcw, Trash2 } from "lucide-react";
-import { Button, Card, Field, Input, SectionTitle, Textarea } from "@/components/ui";
+import { Button, Card, Field, Input, SectionTitle, Select, Textarea } from "@/components/ui";
 import { useStore } from "@/lib/store";
-import type { Slot } from "@/lib/types";
+import { PhotoManager } from "@/components/PhotoManager";
+import type { Art, ExtraCategory, Slot } from "@/lib/types";
 import { SLOT_LABEL, uid } from "@/lib/utils";
 
 const num = (v: string) => Number(v.replace(/\D/g, "")) || 0;
+
+const NEW_ART: Art = { from: "#7a6a5f", to: "#e8dfd2", icon: "stage" };
 
 export default function SettingsPage() {
   const s = useStore();
@@ -46,7 +49,7 @@ export default function SettingsPage() {
           </Field>
         </Card>
 
-        <SectionTitle action={<AddBtn onClick={() => s.upsertHall({ id: uid("hall"), name: "New hall", capacity: 200, slotPrices: { morning: 0, evening: 0, fullDay: 0 } })} />}>
+        <SectionTitle action={<AddBtn onClick={() => s.upsertHall({ id: uid("hall"), name: "New hall", capacity: 200, slotPrices: { morning: 0, evening: 0, fullDay: 0 }, description: "", highlights: [], art: { ...NEW_ART, icon: "hall" }, photos: [] })} />}>
           Halls
         </SectionTitle>
         <div className="space-y-2">
@@ -66,11 +69,18 @@ export default function SettingsPage() {
                   </Field>
                 ))}
               </div>
+              <Field label="Description (shown to clients)">
+                <Textarea rows={2} value={h.description} onChange={(e) => s.upsertHall({ ...h, description: e.target.value })} />
+              </Field>
+              <Field label="Highlights (comma separated)">
+                <Input value={h.highlights.join(", ")} onChange={(e) => s.upsertHall({ ...h, highlights: e.target.value.split(",").map((x) => x.trimStart()) })} />
+              </Field>
+              <PhotoManager photos={h.photos} art={h.art} onChange={(photos) => s.upsertHall({ ...h, photos })} />
             </Card>
           ))}
         </div>
 
-        <SectionTitle action={<AddBtn onClick={() => s.upsertPackage({ id: uid("pkg"), name: "New package", pricePerPlate: 0, minPlates: 100, items: [] })} />}>
+        <SectionTitle action={<AddBtn onClick={() => s.upsertPackage({ id: uid("pkg"), name: "New package", pricePerPlate: 0, minPlates: 100, items: [], description: "", art: { ...NEW_ART, icon: "food" }, photos: [] })} />}>
           Menu packages
         </SectionTitle>
         <div className="space-y-2">
@@ -91,20 +101,42 @@ export default function SettingsPage() {
               <Field label="Items (comma separated)">
                 <Input value={p.items.join(", ")} onChange={(e) => s.upsertPackage({ ...p, items: e.target.value.split(",").map((x) => x.trimStart()) })} />
               </Field>
+              <Field label="Description (shown to clients)">
+                <Textarea rows={2} value={p.description} onChange={(e) => s.upsertPackage({ ...p, description: e.target.value })} />
+              </Field>
+              <PhotoManager photos={p.photos} art={p.art} onChange={(photos) => s.upsertPackage({ ...p, photos })} />
             </Card>
           ))}
         </div>
 
-        <SectionTitle action={<AddBtn onClick={() => s.upsertExtra({ id: uid("ext"), name: "New extra", price: 0 })} />}>Extras</SectionTitle>
-        <Card className="space-y-2">
+        <SectionTitle action={<AddBtn onClick={() => s.upsertExtra({ id: uid("ext"), name: "New item", price: 0, category: "decor", description: "", art: NEW_ART, photos: [] })} />}>
+          Decor & add-ons
+        </SectionTitle>
+        <div className="space-y-2">
           {s.extras.map((e) => (
-            <div key={e.id} className="flex gap-2">
-              <Input value={e.name} onChange={(ev) => s.upsertExtra({ ...e, name: ev.target.value })} />
-              <Input className="w-28" inputMode="numeric" value={e.price} onChange={(ev) => s.upsertExtra({ ...e, price: num(ev.target.value) })} />
-              <DelBtn onClick={() => s.removeExtra(e.id)} />
-            </div>
+            <Card key={e.id} className="space-y-2">
+              <div className="flex gap-2">
+                <Input value={e.name} onChange={(ev) => s.upsertExtra({ ...e, name: ev.target.value })} />
+                <DelBtn onClick={() => s.removeExtra(e.id)} />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <Field label="Price ₹">
+                  <Input inputMode="numeric" value={e.price} onChange={(ev) => s.upsertExtra({ ...e, price: num(ev.target.value) })} />
+                </Field>
+                <Field label="Type">
+                  <Select value={e.category} onChange={(ev) => s.upsertExtra({ ...e, category: ev.target.value as ExtraCategory })}>
+                    <option value="decor">Decor</option>
+                    <option value="addon">Add-on</option>
+                  </Select>
+                </Field>
+              </div>
+              <Field label="Description (shown to clients)">
+                <Textarea rows={2} value={e.description} onChange={(ev) => s.upsertExtra({ ...e, description: ev.target.value })} />
+              </Field>
+              <PhotoManager photos={e.photos} art={e.art} onChange={(photos) => s.upsertExtra({ ...e, photos })} />
+            </Card>
           ))}
-        </Card>
+        </div>
 
         <SectionTitle>Venue details</SectionTitle>
         <Card className="space-y-3">

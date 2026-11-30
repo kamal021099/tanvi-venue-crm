@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { CalendarDays, Home, ListChecks, Phone, Plus, Settings, Wallet } from "lucide-react";
+import { CalendarDays, Home, ListChecks, Phone, Plus, Presentation, Settings, Wallet } from "lucide-react";
 import { useHydrated, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import PrintArea from "./PrintArea";
@@ -32,6 +32,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
     return <div className="flex min-h-dvh items-center justify-center text-sm text-ink-soft">Loading…</div>;
   }
 
+  // Client-facing showcase runs full screen, without the staff app chrome.
+  if (pathname.startsWith("/showcase")) return <>{children}</>;
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-cream shadow-sm print:max-w-none print:shadow-none">
       <header className="no-print sticky top-0 z-30 border-b border-line bg-cream/95 px-4 pb-3 pt-4 backdrop-blur">
@@ -41,6 +44,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
             <p className="text-xs text-ink-soft">{venue.city} · demo data</p>
           </div>
           <div className="flex items-center gap-1">
+            <Link href="/showcase" className="inline-flex items-center gap-1.5 rounded-full bg-marigold px-3 py-1.5 text-xs font-semibold text-ink" aria-label="Show to client">
+              <Presentation size={16} /> Show client
+            </Link>
             <Link href="/dues" className="rounded-full p-2 text-ink-soft hover:bg-white" aria-label="Dues">
               <Wallet size={20} />
             </Link>
