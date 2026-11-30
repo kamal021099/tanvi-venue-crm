@@ -54,3 +54,12 @@ Swapping `store.ts` for API calls (Postgres + phone-OTP auth) is the path to a r
 ## Stack
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Zustand · date-fns · lucide-react
+
+## Sample photos
+
+The showcase uses free-licence sample photos until the venue uploads its own (Settings → photos per item). Each card is labelled "Sample photo" so families aren't misled.
+
+- [Unsplash](https://unsplash.com/license) — free under the Unsplash License (`images.unsplash.com`)
+- [WordPress Photo Directory](https://wordpress.org/photos/) — CC0 (`pd.w.org`)
+
+URLs live in `src/lib/seed.ts` (`stock: [...]`). They are resized through Next.js image optimisation (allowed hosts in `next.config.ts`). If a URL stops working the card falls back to the next photo, then to the placeholder art.

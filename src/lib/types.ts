@@ -36,6 +36,8 @@ export interface Showcase {
   art: Art;
   /** IDs of photos stored in the browser (IndexedDB). */
   photos: string[];
+  /** Free-licence sample photo URLs (Unsplash / WordPress Photo Directory), shown until real photos are uploaded. */
+  stock: string[];
 }
 
 export interface Hall extends Showcase {

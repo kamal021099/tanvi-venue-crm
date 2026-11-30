@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   Camera,
@@ -69,36 +70,72 @@ function PhotoImg({ id, alt }: { id: string; alt: string }) {
   const url = usePhotoUrl(id);
   if (!url) return <div className="h-full w-full animate-pulse bg-line" />;
   // eslint-disable-next-line @next/next/no-img-element -- local blob URLs, not optimisable
-  return <img src={url} alt={alt} className="h-full w-full object-cover" />;
+  return <img src={url} alt={alt} className="absolute inset-0 h-full w-full object-cover" />;
 }
 
-/** Photo carousel if the item has photos, otherwise its placeholder art. */
+type Source = { kind: "upload"; id: string } | { kind: "stock"; url: string };
+
+/**
+ * Uploaded photos if the item has any, otherwise free-licence sample photos,
+ * otherwise placeholder art. Sample photos that fail to load are skipped.
+ */
 export function Visual({
   photos,
+  stock = [],
   art,
   alt,
   className,
   showSampleTag = true,
+  sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
 }: {
   photos: string[];
+  stock?: string[];
   art: Art;
   alt: string;
   className?: string;
   showSampleTag?: boolean;
+  sizes?: string;
 }) {
   const [i, setI] = useState(0);
-  if (photos.length === 0) {
+  const [failed, setFailed] = useState<string[]>([]);
+
+  const sources: Source[] =
+    photos.length > 0
+      ? photos.map((id) => ({ kind: "upload", id }))
+      : stock.filter((u) => !failed.includes(u)).map((url) => ({ kind: "stock", url }));
+
+  if (sources.length === 0) {
     return <ArtTile art={art} label={showSampleTag ? "Sample image" : undefined} className={className} />;
   }
-  const idx = Math.min(i, photos.length - 1);
+
+  const idx = Math.min(i, sources.length - 1);
+  const current = sources[idx];
   const go = (d: number) => (e: React.MouseEvent) => {
     e.stopPropagation();
-    setI((idx + d + photos.length) % photos.length);
+    setI((idx + d + sources.length) % sources.length);
   };
+
   return (
     <div className={cn("relative overflow-hidden bg-line", className)}>
-      <PhotoImg id={photos[idx]} alt={alt} />
-      {photos.length > 1 && (
+      {current.kind === "upload" ? (
+        <PhotoImg id={current.id} alt={alt} />
+      ) : (
+        <Image
+          key={current.url}
+          src={current.url}
+          alt={alt}
+          fill
+          sizes={sizes}
+          className="object-cover"
+          onError={() => setFailed((f) => [...f, current.url])}
+        />
+      )}
+      {current.kind === "stock" && showSampleTag && (
+        <span className="absolute bottom-2 left-2 rounded-full bg-black/40 px-2 py-0.5 text-[10px] font-medium text-white">
+          Sample photo
+        </span>
+      )}
+      {sources.length > 1 && (
         <>
           <button onClick={go(-1)} className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/35 p-1.5 text-white" aria-label="Previous photo">
             <ChevronLeft size={18} />
@@ -107,8 +144,8 @@ export function Visual({
             <ChevronRight size={18} />
           </button>
           <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1">
-            {photos.map((p, n) => (
-              <span key={p} className={cn("h-1.5 w-1.5 rounded-full", n === idx ? "bg-white" : "bg-white/50")} />
+            {sources.map((src, n) => (
+              <span key={src.kind === "upload" ? src.id : src.url} className={cn("h-1.5 w-1.5 rounded-full", n === idx ? "bg-white" : "bg-white/50")} />
             ))}
           </div>
         </>

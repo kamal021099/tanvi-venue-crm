@@ -17,6 +17,7 @@ interface Viewing {
   name: string;
   description: string;
   photos: string[];
+  stock: string[];
   art: Art;
   extra?: string;
 }
@@ -148,6 +149,7 @@ export default function ShowcasePage() {
                     name={h.name}
                     description={h.description}
                     photos={h.photos}
+                    stock={h.stock}
                     art={h.art}
                     selected={hallId === h.id}
                     disabled={booked}
@@ -176,7 +178,7 @@ export default function ShowcasePage() {
             <StepTitle title="Decor themes" sub="Pick as many as you like" />
             <Grid>
               {decor.map((e) => (
-                <ItemCard key={e.id} name={e.name} description={e.description} photos={e.photos} art={e.art} selected={picked.includes(e.id)} onSelect={() => toggle(e.id)} onView={() => setViewing(e)} price={price(money(e.price))} />
+                <ItemCard key={e.id} name={e.name} description={e.description} photos={e.photos} stock={e.stock} art={e.art} selected={picked.includes(e.id)} onSelect={() => toggle(e.id)} onView={() => setViewing(e)} price={price(money(e.price))} />
               ))}
             </Grid>
           </>
@@ -192,6 +194,7 @@ export default function ShowcasePage() {
                   name={p.name}
                   description={p.description}
                   photos={p.photos}
+                  stock={p.stock}
                   art={p.art}
                   selected={pkgId === p.id}
                   onSelect={() => setPkgId(pkgId === p.id ? null : p.id)}
@@ -217,7 +220,7 @@ export default function ShowcasePage() {
             <StepTitle title="Add-ons" sub="Optional extras for the day" />
             <Grid>
               {addons.map((e) => (
-                <ItemCard key={e.id} name={e.name} description={e.description} photos={e.photos} art={e.art} selected={picked.includes(e.id)} onSelect={() => toggle(e.id)} onView={() => setViewing(e)} price={price(money(e.price))} />
+                <ItemCard key={e.id} name={e.name} description={e.description} photos={e.photos} stock={e.stock} art={e.art} selected={picked.includes(e.id)} onSelect={() => toggle(e.id)} onView={() => setViewing(e)} price={price(money(e.price))} />
               ))}
             </Grid>
           </>
@@ -236,10 +239,10 @@ export default function ShowcasePage() {
             ) : (
               <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <Summary photos={hall.photos} art={hall.art} label="Venue" name={hall.name} price={price(money(hall.slotPrices[slot]))} />
-                  {pkg && <Summary photos={pkg.photos} art={pkg.art} label="Menu" name={pkg.name} price={price(`${plates} × ${money(pkg.pricePerPlate)}`)} />}
+                  <Summary photos={hall.photos} stock={hall.stock} art={hall.art} label="Venue" name={hall.name} price={price(money(hall.slotPrices[slot]))} />
+                  {pkg && <Summary photos={pkg.photos} stock={pkg.stock} art={pkg.art} label="Menu" name={pkg.name} price={price(`${plates} × ${money(pkg.pricePerPlate)}`)} />}
                   {chosen.map((e) => (
-                    <Summary key={e.id} photos={e.photos} art={e.art} label={e.category === "decor" ? "Decor" : "Add-on"} name={e.name} price={price(money(e.price))} onRemove={() => toggle(e.id)} />
+                    <Summary key={e.id} photos={e.photos} stock={e.stock} art={e.art} label={e.category === "decor" ? "Decor" : "Add-on"} name={e.name} price={price(money(e.price))} onRemove={() => toggle(e.id)} />
                   ))}
                 </div>
                 {totals && (
@@ -295,7 +298,7 @@ export default function ShowcasePage() {
             <X size={24} />
           </button>
           <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center" onClick={(e) => e.stopPropagation()}>
-            <Visual photos={viewing.photos} art={viewing.art} alt={viewing.name} className="aspect-[4/3] w-full rounded-2xl" />
+            <Visual photos={viewing.photos} stock={viewing.stock} art={viewing.art} alt={viewing.name} className="aspect-[4/3] w-full rounded-2xl" sizes="100vw" />
             <p className="mt-4 font-serif text-2xl font-semibold text-white">{viewing.name}</p>
             <p className="mt-1 text-white/80">{viewing.description}</p>
             {viewing.extra && <p className="mt-2 text-sm text-white/60">{viewing.extra}</p>}
@@ -329,6 +332,7 @@ function ItemCard({
   name,
   description,
   photos,
+  stock,
   art,
   price,
   selected,
@@ -341,6 +345,7 @@ function ItemCard({
   name: string;
   description: string;
   photos: string[];
+  stock: string[];
   art: Art;
   price: string | null;
   selected: boolean;
@@ -363,7 +368,7 @@ function ItemCard({
       )}
     >
       <div className="relative">
-        <Visual photos={photos} art={art} alt={name} className="aspect-[4/3] w-full" />
+        <Visual photos={photos} stock={stock} art={art} alt={name} className="aspect-[4/3] w-full" />
         {badge && (
           <span className={cn("absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-semibold", badgeTone[badge.tone])}>{badge.text}</span>
         )}
@@ -395,6 +400,7 @@ function ItemCard({
 
 function Summary({
   photos,
+  stock,
   art,
   label,
   name,
@@ -402,6 +408,7 @@ function Summary({
   onRemove,
 }: {
   photos: string[];
+  stock: string[];
   art: Art;
   label: string;
   name: string;
@@ -410,7 +417,7 @@ function Summary({
 }) {
   return (
     <div className="flex overflow-hidden rounded-2xl border border-line bg-white">
-      <Visual photos={photos} art={art} alt={name} className="h-24 w-28 shrink-0" showSampleTag={false} />
+      <Visual photos={photos} stock={stock} art={art} alt={name} className="h-24 w-28 shrink-0" showSampleTag={false} sizes="112px" />
       <div className="flex min-w-0 flex-1 items-start justify-between gap-2 p-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">{label}</p>

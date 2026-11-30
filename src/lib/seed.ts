@@ -32,7 +32,7 @@ export const seedHalls: Hall[] = [
     description: "Air-conditioned banquet hall with chandeliers, a raised stage and a separate dining area.",
     highlights: ["Fully AC", "Up to 400 guests", "2 bridal rooms", "Parking for 80 cars"],
     art: { from: "#8a1c2b", to: "#e8a317", icon: "hall" },
-    photos: [],
+    photos: [], stock: ["https://images.unsplash.com/photo-1763429338698-439aa108e7fb", "https://images.unsplash.com/photo-1783314867628-220ab03cac99", "https://images.unsplash.com/photo-1768508951405-10e83c4a2872", "https://pd.w.org/2023/02/863e9e88379a7c6.17958136.jpg"],
   },
   {
     id: "hall_lawn",
@@ -42,7 +42,7 @@ export const seedHalls: Hall[] = [
     description: "Open-air lawn for big weddings, with space for a mandap, buffet counters and a baraat entry.",
     highlights: ["Open lawn", "Up to 900 guests", "Baraat entry path", "Parking for 200 cars"],
     art: { from: "#1f6b45", to: "#c7d36f", icon: "lawn" },
-    photos: [],
+    photos: [], stock: ["https://images.unsplash.com/photo-1769812344081-92b3e2ac39c0", "https://images.unsplash.com/photo-1772127822525-7eda37383b9f", "https://images.unsplash.com/photo-1712068534065-f56c36e21759"],
   },
 ];
 
@@ -55,7 +55,7 @@ export const seedPackages: MenuPackage[] = [
     items: ["2 starters", "Paneer + 2 sabzi", "Dal makhani", "Rice, roti", "1 sweet"],
     description: "A simple, filling vegetarian spread for smaller functions.",
     art: { from: "#b9873a", to: "#f3dfb4", icon: "food" },
-    photos: [],
+    photos: [], stock: ["https://images.unsplash.com/photo-1585937421612-70a008356fbe", "https://pd.w.org/2025/08/893689211a0997e09.37739532-rotated.jpg"],
   },
   {
     id: "pkg_gold",
@@ -65,7 +65,7 @@ export const seedPackages: MenuPackage[] = [
     items: ["4 starters", "Chaat counter", "Paneer + 3 sabzi", "Dal, rice, breads", "2 sweets", "Mocktails"],
     description: "Our most booked menu, with a live chaat counter and welcome mocktails.",
     art: { from: "#c2571a", to: "#f6c86b", icon: "food" },
-    photos: [],
+    photos: [], stock: ["https://images.unsplash.com/photo-1555244162-803834f70033", "https://images.unsplash.com/photo-1601050690597-df0568f70950", "https://images.unsplash.com/photo-1728910156510-77488f19b152"],
   },
   {
     id: "pkg_royal",
@@ -75,21 +75,21 @@ export const seedPackages: MenuPackage[] = [
     items: ["6 starters", "Live chaat + pasta", "Shahi paneer + 4 sabzi", "Dal, biryani, breads", "3 sweets + kulfi", "Mocktails"],
     description: "A grand wedding feast with live counters, biryani and a kulfi cart.",
     art: { from: "#6b1630", to: "#d9a441", icon: "food" },
-    photos: [],
+    photos: [], stock: ["https://images.unsplash.com/photo-1767114915989-c6ab3c8fc42e", "https://images.unsplash.com/photo-1682862279256-b2a9e4f3d22c", "https://images.unsplash.com/photo-1773409414133-9c5d141cb4c5"],
   },
 ];
 
 export const seedExtras: Extra[] = [
-  { id: "ext_stage", name: "Royal stage + floral decor", price: 35000, category: "decor", description: "Carved backdrop, velvet sofa and fresh marigold and rose garlands.", art: { from: "#8a1c2b", to: "#f2b6a0", icon: "stage" }, photos: [] },
-  { id: "ext_pastel", name: "Pastel floral stage", price: 42000, category: "decor", description: "Soft pink and white flowers with a modern arch, popular for receptions.", art: { from: "#d97a9a", to: "#fbe3ea", icon: "stage" }, photos: [] },
-  { id: "ext_mandap", name: "Traditional mandap", price: 25000, category: "decor", description: "Four-pillar mandap with marigold strings, kalash and havan setup.", art: { from: "#c2571a", to: "#f6d36b", icon: "mandap" }, photos: [] },
-  { id: "ext_entry", name: "Grand entry gate", price: 18000, category: "decor", description: "Flower-covered entry arch and welcome board with the couple's names.", art: { from: "#9c2b5c", to: "#f0a35e", icon: "entry" }, photos: [] },
-  { id: "ext_lights", name: "Fairy light canopy", price: 12000, category: "decor", description: "Warm string lights over the lawn or dining area.", art: { from: "#2b2350", to: "#e8c36b", icon: "lights" }, photos: [] },
-  { id: "ext_dj", name: "DJ + sound (5 hrs)", price: 18000, category: "addon", description: "DJ with dance floor lights and sound for up to 900 guests.", art: { from: "#3b1f6b", to: "#c86bd6", icon: "music" }, photos: [] },
-  { id: "ext_dhol", name: "Dhol players (2)", price: 6000, category: "addon", description: "Two dhol players for the baraat and entry.", art: { from: "#a3361d", to: "#f2a65a", icon: "dhol" }, photos: [] },
-  { id: "ext_photo", name: "Photo booth corner", price: 9000, category: "addon", description: "Decorated selfie corner with props.", art: { from: "#1d4f73", to: "#8fd0e8", icon: "camera" }, photos: [] },
-  { id: "ext_valet", name: "Valet parking", price: 7000, category: "addon", description: "4 valet attendants for the evening.", art: { from: "#33403f", to: "#9fb3ad", icon: "car" }, photos: [] },
-  { id: "ext_genset", name: "Generator backup", price: 8000, category: "addon", description: "Full power backup for the event.", art: { from: "#4a4a2a", to: "#d6d06b", icon: "power" }, photos: [] },
+  { id: "ext_stage", name: "Royal stage + floral decor", price: 35000, category: "decor", description: "Carved backdrop, velvet sofa and fresh marigold and rose garlands.", art: { from: "#8a1c2b", to: "#f2b6a0", icon: "stage" }, photos: [], stock: ["https://pd.w.org/2023/12/960657296446e4a81.40048356.jpeg", "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2"] },
+  { id: "ext_pastel", name: "Pastel floral stage", price: 42000, category: "decor", description: "Soft pink and white flowers with a modern arch, popular for receptions.", art: { from: "#d97a9a", to: "#fbe3ea", icon: "stage" }, photos: [], stock: ["https://images.unsplash.com/photo-1670529776180-60e4132ab90c", "https://images.unsplash.com/photo-1469371670807-013ccf25f16a", "https://images.unsplash.com/photo-1727081203667-4792c134061a"] },
+  { id: "ext_mandap", name: "Traditional mandap", price: 25000, category: "decor", description: "Four-pillar mandap with marigold strings, kalash and havan setup.", art: { from: "#c2571a", to: "#f6d36b", icon: "mandap" }, photos: [], stock: ["https://pd.w.org/2024/02/25065bfd5a3c91660.08105718.jpg"] },
+  { id: "ext_entry", name: "Grand entry gate", price: 18000, category: "decor", description: "Flower-covered entry arch and welcome board with the couple's names.", art: { from: "#9c2b5c", to: "#f0a35e", icon: "entry" }, photos: [], stock: ["https://images.unsplash.com/photo-1607861884586-c7cfaed16290", "https://images.unsplash.com/photo-1738225734899-30852be7e396"] },
+  { id: "ext_lights", name: "Fairy light canopy", price: 12000, category: "decor", description: "Warm string lights over the lawn or dining area.", art: { from: "#2b2350", to: "#e8c36b", icon: "lights" }, photos: [], stock: ["https://images.unsplash.com/photo-1758198233786-e63c5eb93c04"] },
+  { id: "ext_dj", name: "DJ + sound (5 hrs)", price: 18000, category: "addon", description: "DJ with dance floor lights and sound for up to 900 guests.", art: { from: "#3b1f6b", to: "#c86bd6", icon: "music" }, photos: [], stock: ["https://images.unsplash.com/photo-1578736641330-3155e606cd40"] },
+  { id: "ext_dhol", name: "Dhol players (2)", price: 6000, category: "addon", description: "Two dhol players for the baraat and entry.", art: { from: "#a3361d", to: "#f2a65a", icon: "dhol" }, photos: [], stock: ["https://images.unsplash.com/photo-1761124739538-587cd3e3f72a"] },
+  { id: "ext_photo", name: "Photo booth corner", price: 9000, category: "addon", description: "Decorated selfie corner with props.", art: { from: "#1d4f73", to: "#8fd0e8", icon: "camera" }, photos: [], stock: [] },
+  { id: "ext_valet", name: "Valet parking", price: 7000, category: "addon", description: "4 valet attendants for the evening.", art: { from: "#33403f", to: "#9fb3ad", icon: "car" }, photos: [], stock: [] },
+  { id: "ext_genset", name: "Generator backup", price: 8000, category: "addon", description: "Full power backup for the event.", art: { from: "#4a4a2a", to: "#d6d06b", icon: "power" }, photos: [], stock: [] },
 ];
 
 export const seedSettings: Settings = {

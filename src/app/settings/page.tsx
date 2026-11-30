@@ -49,7 +49,7 @@ export default function SettingsPage() {
           </Field>
         </Card>
 
-        <SectionTitle action={<AddBtn onClick={() => s.upsertHall({ id: uid("hall"), name: "New hall", capacity: 200, slotPrices: { morning: 0, evening: 0, fullDay: 0 }, description: "", highlights: [], art: { ...NEW_ART, icon: "hall" }, photos: [] })} />}>
+        <SectionTitle action={<AddBtn onClick={() => s.upsertHall({ id: uid("hall"), name: "New hall", capacity: 200, slotPrices: { morning: 0, evening: 0, fullDay: 0 }, description: "", highlights: [], art: { ...NEW_ART, icon: "hall" }, photos: [], stock: [] })} />}>
           Halls
         </SectionTitle>
         <div className="space-y-2">
@@ -80,7 +80,7 @@ export default function SettingsPage() {
           ))}
         </div>
 
-        <SectionTitle action={<AddBtn onClick={() => s.upsertPackage({ id: uid("pkg"), name: "New package", pricePerPlate: 0, minPlates: 100, items: [], description: "", art: { ...NEW_ART, icon: "food" }, photos: [] })} />}>
+        <SectionTitle action={<AddBtn onClick={() => s.upsertPackage({ id: uid("pkg"), name: "New package", pricePerPlate: 0, minPlates: 100, items: [], description: "", art: { ...NEW_ART, icon: "food" }, photos: [], stock: [] })} />}>
           Menu packages
         </SectionTitle>
         <div className="space-y-2">
@@ -109,7 +109,7 @@ export default function SettingsPage() {
           ))}
         </div>
 
-        <SectionTitle action={<AddBtn onClick={() => s.upsertExtra({ id: uid("ext"), name: "New item", price: 0, category: "decor", description: "", art: NEW_ART, photos: [] })} />}>
+        <SectionTitle action={<AddBtn onClick={() => s.upsertExtra({ id: uid("ext"), name: "New item", price: 0, category: "decor", description: "", art: NEW_ART, photos: [], stock: [] })} />}>
           Decor & add-ons
         </SectionTitle>
         <div className="space-y-2">
