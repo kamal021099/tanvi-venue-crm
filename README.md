@@ -9,20 +9,24 @@ A phone-first demo for banquet halls: pencil holds that expire, clash warnings, 
 ```bash
 npm install
 npm run dev
-# open http://localhost:3000 (use your browser's phone view, ~390px wide)
+# open http://localhost:3000 — phone layout below 1024px, sidebar layout above
 ```
+
+## Design
+
+Colours, type, components and accessibility rules are in [design-system/tanvi-venue-crm/MASTER.md](design-system/tanvi-venue-crm/MASTER.md). The palette is "Mulberry & Saffron", set as role tokens in `src/app/globals.css`.
 
 ## What's in the demo
 
 | Screen | What it shows |
 |---|---|
 | Home | Today's events, pencil holds about to expire, calls due, discount approvals (owner), money due |
-| Calendar | Month view per hall, colour-coded by status, red dot on clashes, tap a free slot to hold it |
+| Calendar | Month view per hall, colour-coded by status, ⚠ marker on clashes, tap a free slot to hold it |
 | New (+) | Quote builder: hall + slot, per-plate package with minimum plates, extras, discount, optional GST, live total → hold date |
 | Bookings | Upcoming / pencil / past / cancelled, search |
 | Enquiries | Leads with call-back dates, call/WhatsApp buttons, "Quote & hold", mark lost |
 | Dues (wallet icon) | Balance due per event with progress bar, recent payments with receipt numbers |
-| **Show client** (gold button) | Full-screen, tablet-friendly showcase for families: Hall → Decor → Menu → Add-ons → Your selection, with big image cards, availability for their date, a price on/off switch and a live estimate. **Create quote** carries the selection into the quote form. |
+| **Show client** (saffron button) | Full-screen, tablet-friendly showcase for families: Hall → Decor → Menu → Add-ons → Your selection, with big image cards, availability for their date, a price on/off switch and a live estimate. **Create quote** carries the selection into the quote form. |
 | Settings (gear) | Rate card (halls, packages, decor & add-ons) with descriptions and **photo upload** for the showcase, staff discount limit, pencil hold days, GST, cancellation terms |
 
 ### Things to try in a demo

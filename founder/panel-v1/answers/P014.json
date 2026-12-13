@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I have run every booking out of the same register for years and it has never double-booked a family on me. Families come to the hall, we sit, we settle the rate face to face, and I write it down; I don't need a phone to do that.",
+  "objection": "My staff are not good with apps. If they half-use it and half-use the register, I end up with two diaries that disagree, and that is exactly how a date gets promised twice.",
+  "would_change_my_mind": "If your person sat at my desk through a full wedding season and my staff kept using it without calling me every hour, and the register could stay as the backup.",
+  "price_too_cheap": 300,
+  "price_cheap": 700,
+  "price_expensive": 1500,
+  "price_too_expensive": 3000
+}

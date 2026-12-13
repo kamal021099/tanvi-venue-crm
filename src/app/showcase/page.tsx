@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { addDays } from "date-fns";
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Maximize2, X } from "lucide-react";
+import { Field, Input, Select } from "@/components/ui";
 import { Visual } from "@/components/Visual";
 import { quoteTotals } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
@@ -34,6 +35,7 @@ export default function ShowcasePage() {
   const [pkgId, setPkgId] = useState<string | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
   const [viewing, setViewing] = useState<Viewing | null>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
 
   const guestCount = Number(guests) || 0;
   const hall = halls.find((h) => h.id === hallId);
@@ -59,8 +61,23 @@ export default function ShowcasePage() {
       })
     : null;
 
+  const done = [
+    !!hall,
+    chosen.some((e) => e.category === "decor"),
+    !!pkg,
+    chosen.some((e) => e.category === "addon"),
+    false,
+  ];
+
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   const price = (text: string) => (showPrices ? text : null);
+
+  function goTo(i: number) {
+    setStep(i);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Move focus to the new step's heading for keyboard and screen-reader users.
+    requestAnimationFrame(() => headingRef.current?.querySelector("h1")?.focus());
+  }
 
   function createQuote() {
     const q = new URLSearchParams({ date, slot, guests: String(guestCount) });
@@ -71,263 +88,326 @@ export default function ShowcasePage() {
   }
 
   return (
-    <div className="min-h-dvh bg-cream">
-      <header className="sticky top-0 z-30 border-b border-line bg-cream/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
+    <div className="min-h-dvh bg-canvas">
+      <header className="sticky top-0 z-30 border-b border-line bg-canvas/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 pb-2 pt-3">
           <div className="min-w-0">
-            <p className="truncate font-serif text-xl font-semibold text-maroon md:text-2xl">{venue.name}</p>
-            <p className="text-xs text-ink-soft">{venue.city}</p>
+            <p className="truncate font-serif text-xl font-semibold text-primary md:text-2xl">{venue.name}</p>
+            <p className="text-sm text-ink-soft">{venue.city}</p>
           </div>
           <div className="flex items-center gap-2">
             <button
+              type="button"
+              aria-pressed={showPrices}
               onClick={() => setShowPrices((s) => !s)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink-soft"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-white px-4 text-sm font-medium text-ink-soft transition-colors duration-150 hover:text-ink"
             >
-              {showPrices ? <Eye size={14} /> : <EyeOff size={14} />}
-              <span className="hidden sm:inline">{showPrices ? "Prices shown" : "Prices hidden"}</span>
+              {showPrices ? <Eye size={18} aria-hidden /> : <EyeOff size={18} aria-hidden />}
+              <span>Prices</span>
+              <span className="hidden sm:inline">{showPrices ? "shown" : "hidden"}</span>
             </button>
-            <Link href="/" className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink-soft">
-              <X size={14} /> Exit
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-white px-4 text-sm font-medium text-ink-soft transition-colors duration-150 hover:text-ink"
+            >
+              <X size={18} aria-hidden /> Exit
             </Link>
           </div>
         </div>
-        <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-5 pb-3">
-          {STEPS.map((s, i) => (
-            <button
-              key={s}
-              onClick={() => setStep(i)}
-              className={cn(
-                "flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition",
-                step === i ? "bg-maroon text-white" : "bg-white text-ink-soft",
-              )}
-            >
-              <span className={cn("flex h-5 w-5 items-center justify-center rounded-full text-[11px]", step === i ? "bg-white/25" : "bg-cream")}>
-                {i + 1}
-              </span>
-              {s}
-              {i === 0 && hall && <Check size={14} />}
-              {i === 1 && chosen.some((e) => e.category === "decor") && <Check size={14} />}
-              {i === 2 && pkg && <Check size={14} />}
-              {i === 3 && chosen.some((e) => e.category === "addon") && <Check size={14} />}
-            </button>
-          ))}
+        <nav aria-label="Steps" className="mx-auto max-w-6xl px-5 pb-3">
+          <ol className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]">
+            {STEPS.map((s, i) => (
+              <li key={s} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-current={step === i ? "step" : undefined}
+                  className={cn(
+                    "flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors duration-150",
+                    step === i ? "bg-primary text-white" : "bg-white text-ink-soft hover:text-ink",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold",
+                      step === i ? "bg-white/25" : done[i] ? "bg-success text-white" : "bg-muted",
+                    )}
+                    aria-hidden
+                  >
+                    {done[i] && step !== i ? <Check size={14} strokeWidth={3} /> : i + 1}
+                  </span>
+                  {s}
+                  {done[i] && <span className="sr-only">(chosen)</span>}
+                </button>
+              </li>
+            ))}
+          </ol>
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 pb-32 pt-5">
-        {step === 0 && (
-          <>
-            <div className="mb-5 grid gap-3 rounded-2xl border border-line bg-white p-4 sm:grid-cols-3">
-              <label className="text-sm">
-                <span className="mb-1 block text-xs text-ink-soft">Event date</span>
-                <input type="date" value={date} min={ymd(new Date())} onChange={(e) => setDate(e.target.value)} className="w-full rounded-xl border border-line px-3 py-2" />
-              </label>
-              <label className="text-sm">
-                <span className="mb-1 block text-xs text-ink-soft">Time</span>
-                <select value={slot} onChange={(e) => setSlot(e.target.value as Slot)} className="w-full rounded-xl border border-line px-3 py-2">
-                  {(Object.keys(SLOT_LABEL) as Slot[]).map((s) => (
-                    <option key={s} value={s}>
-                      {SLOT_LABEL[s]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="text-sm">
-                <span className="mb-1 block text-xs text-ink-soft">Guests</span>
-                <input inputMode="numeric" value={guests} onChange={(e) => setGuests(e.target.value.replace(/\D/g, ""))} className="w-full rounded-xl border border-line px-3 py-2" />
-              </label>
-            </div>
-            <StepTitle title="Choose your venue" sub={`Availability shown for ${prettyDate(date)}, ${SLOT_LABEL[slot].toLowerCase()}`} />
-            <Grid>
-              {halls.map((h) => {
-                const busy = findClashes(bookings, h.id, date, slot);
-                const booked = busy.some((b) => b.status === "confirmed");
-                const tooSmall = guestCount > h.capacity;
-                return (
+      <main className="mx-auto max-w-6xl px-5 pb-36 pt-6">
+        <div ref={headingRef}>
+          {step === 0 && (
+            <>
+              <div className="mb-6 grid gap-4 rounded-2xl border border-line bg-white p-4 sm:grid-cols-3">
+                <Field label="Event date">
+                  <Input type="date" value={date} min={ymd(new Date())} onChange={(e) => setDate(e.target.value)} />
+                </Field>
+                <Field label="Time">
+                  <Select value={slot} onChange={(e) => setSlot(e.target.value as Slot)}>
+                    {(Object.keys(SLOT_LABEL) as Slot[]).map((s) => (
+                      <option key={s} value={s}>
+                        {SLOT_LABEL[s]}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label="Guests">
+                  <Input inputMode="numeric" value={guests} onChange={(e) => setGuests(e.target.value.replace(/\D/g, ""))} />
+                </Field>
+              </div>
+              <StepTitle title="Choose your venue" sub={`Availability for ${prettyDate(date)}, ${SLOT_LABEL[slot].toLowerCase()}`} />
+              <Grid>
+                {halls.map((h) => {
+                  const busy = findClashes(bookings, h.id, date, slot);
+                  const booked = busy.some((b) => b.status === "confirmed");
+                  const tooSmall = guestCount > h.capacity;
+                  return (
+                    <ItemCard
+                      key={h.id}
+                      name={h.name}
+                      description={h.description}
+                      photos={h.photos}
+                      stock={h.stock}
+                      art={h.art}
+                      selected={hallId === h.id}
+                      disabled={booked}
+                      onSelect={() => setHallId(h.id)}
+                      onView={() => setViewing({ ...h, extra: h.highlights.join(" · ") })}
+                      price={price(`${money(h.slotPrices[slot])} · ${SLOT_LABEL[slot].toLowerCase()}`)}
+                      badge={booked ? { text: "Booked on this date", tone: "danger" } : busy.length ? { text: "Few slots left", tone: "warning" } : { text: "Available", tone: "success" }}
+                    >
+                      <ul className="mt-3 flex flex-wrap gap-1.5">
+                        {h.highlights.map((x) => (
+                          <li key={x} className="rounded-full bg-muted px-2.5 py-1 text-xs text-ink-soft">
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                      {tooSmall && <p className="mt-2 text-sm font-medium text-danger-ink">Seats up to {h.capacity}</p>}
+                    </ItemCard>
+                  );
+                })}
+              </Grid>
+            </>
+          )}
+
+          {step === 1 && (
+            <>
+              <StepTitle title="Decor themes" sub="Pick as many as you like" />
+              <Grid>
+                {decor.map((e) => (
+                  <ItemCard key={e.id} multi name={e.name} description={e.description} photos={e.photos} stock={e.stock} art={e.art} selected={picked.includes(e.id)} onSelect={() => toggle(e.id)} onView={() => setViewing(e)} price={price(money(e.price))} />
+                ))}
+              </Grid>
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <StepTitle title="Food menu" sub={`Priced per plate · ${guestCount || "—"} guests`} />
+              <Grid>
+                {packages.map((p) => (
                   <ItemCard
-                    key={h.id}
-                    name={h.name}
-                    description={h.description}
-                    photos={h.photos}
-                    stock={h.stock}
-                    art={h.art}
-                    selected={hallId === h.id}
-                    disabled={booked}
-                    onSelect={() => setHallId(h.id)}
-                    onView={() => setViewing({ ...h, extra: h.highlights.join(" · ") })}
-                    price={price(`${money(h.slotPrices[slot])} · ${SLOT_LABEL[slot].toLowerCase()}`)}
-                    badge={booked ? { text: "Booked on this date", tone: "red" } : busy.length ? { text: "Few slots left", tone: "amber" } : { text: "Available", tone: "green" }}
+                    key={p.id}
+                    name={p.name}
+                    description={p.description}
+                    photos={p.photos}
+                    stock={p.stock}
+                    art={p.art}
+                    selected={pkgId === p.id}
+                    onSelect={() => setPkgId(pkgId === p.id ? null : p.id)}
+                    onView={() => setViewing({ ...p, extra: p.items.join(" · ") })}
+                    price={price(`${money(p.pricePerPlate)} per plate · min ${p.minPlates}`)}
                   >
-                    <ul className="mt-3 flex flex-wrap gap-1.5">
-                      {h.highlights.map((x) => (
-                        <li key={x} className="rounded-full bg-cream px-2.5 py-1 text-xs text-ink-soft">
+                    <ul className="mt-3 space-y-1 text-sm text-ink">
+                      {p.items.map((x) => (
+                        <li key={x} className="flex gap-2">
+                          <span className="text-accent" aria-hidden>
+                            •
+                          </span>
                           {x}
                         </li>
                       ))}
                     </ul>
-                    {tooSmall && <p className="mt-2 text-xs text-red-700">Seats up to {h.capacity}</p>}
                   </ItemCard>
-                );
-              })}
-            </Grid>
-          </>
-        )}
+                ))}
+              </Grid>
+            </>
+          )}
 
-        {step === 1 && (
-          <>
-            <StepTitle title="Decor themes" sub="Pick as many as you like" />
-            <Grid>
-              {decor.map((e) => (
-                <ItemCard key={e.id} name={e.name} description={e.description} photos={e.photos} stock={e.stock} art={e.art} selected={picked.includes(e.id)} onSelect={() => toggle(e.id)} onView={() => setViewing(e)} price={price(money(e.price))} />
-              ))}
-            </Grid>
-          </>
-        )}
+          {step === 3 && (
+            <>
+              <StepTitle title="Add-ons" sub="Optional extras for the day" />
+              <Grid>
+                {addons.map((e) => (
+                  <ItemCard key={e.id} multi name={e.name} description={e.description} photos={e.photos} stock={e.stock} art={e.art} selected={picked.includes(e.id)} onSelect={() => toggle(e.id)} onView={() => setViewing(e)} price={price(money(e.price))} />
+                ))}
+              </Grid>
+            </>
+          )}
 
-        {step === 2 && (
-          <>
-            <StepTitle title="Food menu" sub={`Priced per plate · ${guestCount || "—"} guests`} />
-            <Grid>
-              {packages.map((p) => (
-                <ItemCard
-                  key={p.id}
-                  name={p.name}
-                  description={p.description}
-                  photos={p.photos}
-                  stock={p.stock}
-                  art={p.art}
-                  selected={pkgId === p.id}
-                  onSelect={() => setPkgId(pkgId === p.id ? null : p.id)}
-                  onView={() => setViewing({ ...p, extra: p.items.join(" · ") })}
-                  price={price(`${money(p.pricePerPlate)} per plate · min ${p.minPlates}`)}
-                >
-                  <ul className="mt-3 space-y-1 text-sm text-ink">
-                    {p.items.map((x) => (
-                      <li key={x} className="flex gap-2">
-                        <span className="text-marigold">•</span>
-                        {x}
-                      </li>
-                    ))}
-                  </ul>
-                </ItemCard>
-              ))}
-            </Grid>
-          </>
-        )}
-
-        {step === 3 && (
-          <>
-            <StepTitle title="Add-ons" sub="Optional extras for the day" />
-            <Grid>
-              {addons.map((e) => (
-                <ItemCard key={e.id} name={e.name} description={e.description} photos={e.photos} stock={e.stock} art={e.art} selected={picked.includes(e.id)} onSelect={() => toggle(e.id)} onView={() => setViewing(e)} price={price(money(e.price))} />
-              ))}
-            </Grid>
-          </>
-        )}
-
-        {step === 4 && (
-          <>
-            <StepTitle title="Your selection" sub={`${prettyDate(date)} · ${SLOT_LABEL[slot]} · ${guestCount} guests`} />
-            {!hall ? (
-              <p className="rounded-2xl border border-dashed border-line p-8 text-center text-ink-soft">
-                Choose a venue first.{" "}
-                <button onClick={() => setStep(0)} className="font-medium text-maroon">
-                  Go to venues
-                </button>
-              </p>
-            ) : (
-              <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <Summary photos={hall.photos} stock={hall.stock} art={hall.art} label="Venue" name={hall.name} price={price(money(hall.slotPrices[slot]))} />
-                  {pkg && <Summary photos={pkg.photos} stock={pkg.stock} art={pkg.art} label="Menu" name={pkg.name} price={price(`${plates} × ${money(pkg.pricePerPlate)}`)} />}
-                  {chosen.map((e) => (
-                    <Summary key={e.id} photos={e.photos} stock={e.stock} art={e.art} label={e.category === "decor" ? "Decor" : "Add-on"} name={e.name} price={price(money(e.price))} onRemove={() => toggle(e.id)} />
-                  ))}
+          {step === 4 && (
+            <>
+              <StepTitle title="Your selection" sub={`${prettyDate(date)} · ${SLOT_LABEL[slot]} · ${guestCount} guests`} />
+              {!hall ? (
+                <div className="rounded-2xl border border-dashed border-line-strong p-8 text-center text-ink-soft">
+                  <p>Choose a venue first.</p>
+                  <button type="button" onClick={() => goTo(0)} className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 font-medium text-primary hover:bg-primary-soft">
+                    <ArrowLeft size={18} aria-hidden /> Go to venues
+                  </button>
                 </div>
-                {totals && (
-                  <div className="h-fit rounded-2xl border border-line bg-white p-5">
-                    <p className="font-serif text-lg font-semibold">Estimate</p>
-                    {showPrices ? (
-                      <>
-                        <Line label="Venue" value={money(totals.hall)} />
-                        {pkg && <Line label={`Food (${plates} plates)`} value={money(totals.catering)} />}
-                        {totals.extras > 0 && <Line label="Decor & add-ons" value={money(totals.extras)} />}
-                        <div className="mt-3 flex justify-between border-t border-line pt-3 text-xl font-semibold">
-                          <span>Total</span>
-                          <span>{money(totals.total)}</span>
-                        </div>
-                        <p className="mt-1 text-xs text-ink-soft">Before discount and taxes. Final quote will be shared on WhatsApp.</p>
-                      </>
-                    ) : (
-                      <p className="mt-2 text-sm text-ink-soft">Prices are hidden. Our team will share the quote.</p>
-                    )}
-                    <button onClick={createQuote} className="mt-5 w-full rounded-xl bg-maroon px-4 py-3 font-medium text-white hover:bg-maroon-dark">
-                      Create quote
-                    </button>
+              ) : (
+                <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
+                  <div className="grid content-start gap-3 sm:grid-cols-2">
+                    <Summary photos={hall.photos} stock={hall.stock} art={hall.art} label="Venue" name={hall.name} price={price(money(hall.slotPrices[slot]))} />
+                    {pkg && <Summary photos={pkg.photos} stock={pkg.stock} art={pkg.art} label="Menu" name={pkg.name} price={price(`${plates} × ${money(pkg.pricePerPlate)}`)} />}
+                    {chosen.map((e) => (
+                      <Summary key={e.id} photos={e.photos} stock={e.stock} art={e.art} label={e.category === "decor" ? "Decor" : "Add-on"} name={e.name} price={price(money(e.price))} onRemove={() => toggle(e.id)} />
+                    ))}
                   </div>
-                )}
-              </div>
-            )}
-          </>
-        )}
+                  {totals && (
+                    <div className="h-fit rounded-2xl border border-line bg-white p-5 lg:sticky lg:top-40">
+                      <p className="font-serif text-xl font-semibold">Estimate</p>
+                      {showPrices ? (
+                        <div className="tabular">
+                          <Line label="Venue" value={money(totals.hall)} />
+                          {pkg && <Line label={`Food (${plates} plates)`} value={money(totals.catering)} />}
+                          {totals.extras > 0 && <Line label="Decor & add-ons" value={money(totals.extras)} />}
+                          <div className="mt-3 flex justify-between border-t border-line pt-3 text-2xl font-semibold">
+                            <span>Total</span>
+                            <span>{money(totals.total)}</span>
+                          </div>
+                          <p className="mt-1 text-sm text-ink-soft">Before discount and taxes. The final quote will be shared on WhatsApp.</p>
+                        </div>
+                      ) : (
+                        <p className="mt-2 text-ink-soft">Prices are hidden. Our team will share the quote.</p>
+                      )}
+                      <button
+                        type="button"
+                        onClick={createQuote}
+                        className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 font-semibold text-white transition-colors duration-150 hover:bg-primary-dark"
+                      >
+                        Create quote <ArrowRight size={18} aria-hidden />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </main>
 
       {step < 4 && (
-        <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 backdrop-blur">
+        <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-            <button onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="inline-flex items-center gap-1 rounded-xl px-4 py-2.5 text-sm font-medium text-ink-soft disabled:opacity-30">
-              <ArrowLeft size={16} /> Back
+            <button
+              type="button"
+              onClick={() => goTo(Math.max(0, step - 1))}
+              disabled={step === 0}
+              className="inline-flex min-h-12 items-center gap-1.5 rounded-xl px-4 text-sm font-medium text-ink-soft transition-colors duration-150 hover:bg-muted hover:text-ink disabled:opacity-30"
+            >
+              <ArrowLeft size={18} aria-hidden /> Back
             </button>
             {totals && showPrices && (
-              <p className="text-center text-sm">
-                <span className="text-ink-soft">Estimate </span>
-                <span className="font-semibold">{money(totals.total)}</span>
+              <p className="tabular text-center" aria-live="polite">
+                <span className="block text-xs text-ink-soft sm:inline sm:text-sm">Estimate </span>
+                <span className="text-lg font-semibold">{money(totals.total)}</span>
               </p>
             )}
-            <button onClick={() => setStep((s) => s + 1)} className="inline-flex items-center gap-1 rounded-xl bg-maroon px-5 py-2.5 text-sm font-medium text-white">
-              {step === 3 ? "See selection" : "Next"} <ArrowRight size={16} />
+            <button
+              type="button"
+              onClick={() => goTo(step + 1)}
+              className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-primary px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-dark"
+            >
+              {step === 3 ? "See selection" : "Next"} <ArrowRight size={18} aria-hidden />
             </button>
           </div>
         </footer>
       )}
 
-      {viewing && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-black/90 p-4" onClick={() => setViewing(null)}>
-          <button className="ml-auto rounded-full p-2 text-white" aria-label="Close">
-            <X size={24} />
-          </button>
-          <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center" onClick={(e) => e.stopPropagation()}>
-            <Visual photos={viewing.photos} stock={viewing.stock} art={viewing.art} alt={viewing.name} className="aspect-[4/3] w-full rounded-2xl" sizes="100vw" />
-            <p className="mt-4 font-serif text-2xl font-semibold text-white">{viewing.name}</p>
-            <p className="mt-1 text-white/80">{viewing.description}</p>
-            {viewing.extra && <p className="mt-2 text-sm text-white/60">{viewing.extra}</p>}
-          </div>
-        </div>
-      )}
+      {viewing && <Lightbox item={viewing} onClose={() => setViewing(null)} />}
+    </div>
+  );
+}
+
+function Lightbox({ item, onClose }: { item: Viewing; onClose: () => void }) {
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    closeBtn.current?.focus();
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+      before?.focus?.();
+    };
+  }, []);
+
+  return (
+    <div role="dialog" aria-modal="true" aria-label={item.name} className="fixed inset-0 z-50 flex animate-fade-in flex-col bg-black/90 p-4" onClick={onClose}>
+      <button
+        ref={closeBtn}
+        type="button"
+        onClick={onClose}
+        className="ml-auto inline-flex h-12 w-12 items-center justify-center rounded-full text-white hover:bg-white/10"
+        aria-label="Close"
+      >
+        <X size={26} aria-hidden />
+      </button>
+      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center" onClick={(e) => e.stopPropagation()}>
+        <Visual photos={item.photos} stock={item.stock} art={item.art} alt={item.name} className="aspect-[4/3] w-full rounded-2xl" sizes="100vw" />
+        <p className="mt-4 font-serif text-2xl font-semibold text-white">{item.name}</p>
+        <p className="mt-1 text-white/85">{item.description}</p>
+        {item.extra && <p className="mt-2 text-sm text-white/70">{item.extra}</p>}
+      </div>
     </div>
   );
 }
 
 function StepTitle({ title, sub }: { title: string; sub: string }) {
   return (
-    <div className="mb-4">
-      <h1 className="font-serif text-2xl font-semibold md:text-3xl">{title}</h1>
-      <p className="text-sm text-ink-soft">{sub}</p>
+    <div className="mb-5">
+      <h1 tabIndex={-1} className="font-serif text-3xl font-semibold tracking-tight outline-none md:text-4xl">
+        {title}
+      </h1>
+      <p className="mt-1 text-ink-soft">{sub}</p>
     </div>
   );
 }
 
 function Grid({ children }: { children: React.ReactNode }) {
-  return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</div>;
+  return <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{children}</div>;
 }
 
 const badgeTone = {
-  green: "bg-emerald-600 text-white",
-  amber: "bg-amber-500 text-white",
-  red: "bg-red-600 text-white",
+  success: "bg-success text-white",
+  warning: "bg-warning text-white",
+  danger: "bg-danger text-white",
 };
 
+/**
+ * Selectable card. The whole card is one toggle button (stretched over the card);
+ * the "view larger" and photo arrows sit above it, so no button is nested in another.
+ */
 function ItemCard({
   name,
   description,
@@ -337,6 +417,7 @@ function ItemCard({
   price,
   selected,
   disabled,
+  multi,
   onSelect,
   onView,
   badge,
@@ -350,6 +431,7 @@ function ItemCard({
   price: string | null;
   selected: boolean;
   disabled?: boolean;
+  multi?: boolean;
   onSelect: () => void;
   onView: () => void;
   badge?: { text: string; tone: keyof typeof badgeTone };
@@ -357,43 +439,62 @@ function ItemCard({
 }) {
   return (
     <div
-      role="button"
-      tabIndex={0}
-      onClick={() => !disabled && onSelect()}
-      onKeyDown={(e) => e.key === "Enter" && !disabled && onSelect()}
       className={cn(
-        "group relative overflow-hidden rounded-3xl border-2 bg-white text-left transition",
-        selected ? "border-maroon shadow-lg" : "border-transparent shadow-sm hover:shadow-md",
-        disabled && "cursor-not-allowed opacity-50",
+        "group relative overflow-hidden rounded-3xl border-2 bg-white text-left transition-shadow duration-200",
+        selected ? "border-primary shadow-lg shadow-primary/10" : "border-transparent shadow-sm hover:shadow-md",
+        disabled && "opacity-60",
       )}
     >
       <div className="relative">
         <Visual photos={photos} stock={stock} art={art} alt={name} className="aspect-[4/3] w-full" />
         {badge && (
-          <span className={cn("absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-semibold", badgeTone[badge.tone])}>{badge.text}</span>
-        )}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onView();
-          }}
-          className="absolute right-3 top-3 rounded-full bg-black/35 p-2 text-white"
-          aria-label="View larger"
-        >
-          <Maximize2 size={16} />
-        </button>
-        {selected && (
-          <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-maroon text-white shadow-lg">
-            <Check size={20} />
+          <span className={cn("pointer-events-none absolute left-3 top-3 z-10 rounded-full px-3 py-1 text-xs font-semibold shadow-sm", badgeTone[badge.tone])}>
+            {badge.text}
           </span>
         )}
+        <button
+          type="button"
+          onClick={onView}
+          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/45 text-white transition-colors duration-150 hover:bg-black/65"
+          aria-label={`View ${name} larger`}
+        >
+          <Maximize2 size={18} aria-hidden />
+        </button>
       </div>
-      <div className="p-4">
-        <p className="font-serif text-lg font-semibold">{name}</p>
-        {price && <p className="text-sm font-medium text-maroon">{price}</p>}
+      <div className="p-4 pb-16">
+        <p className="font-serif text-xl font-semibold">{name}</p>
+        {price && <p className="tabular font-medium text-primary">{price}</p>}
         <p className="mt-1 text-sm text-ink-soft">{description}</p>
         {children}
       </div>
+      {/* Select toggle: a real button, visually the card's footer, and stretched under the photo controls. */}
+      <button
+        type="button"
+        onClick={onSelect}
+        disabled={disabled}
+        aria-pressed={selected}
+        aria-label={`${selected ? "Selected" : multi ? "Add" : "Choose"} ${name}`}
+        className="absolute inset-0 z-0 flex items-end justify-end rounded-3xl p-4 disabled:cursor-not-allowed"
+      >
+        <span
+          className={cn(
+            "inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors duration-150",
+            selected ? "bg-primary text-white" : disabled ? "bg-muted text-ink-soft" : "bg-primary-soft text-primary group-hover:bg-primary group-hover:text-white",
+          )}
+        >
+          {selected ? (
+            <>
+              <Check size={18} strokeWidth={3} aria-hidden /> Selected
+            </>
+          ) : disabled ? (
+            "Not available"
+          ) : multi ? (
+            "Add"
+          ) : (
+            "Choose"
+          )}
+        </span>
+      </button>
     </div>
   );
 }
@@ -418,15 +519,20 @@ function Summary({
   return (
     <div className="flex overflow-hidden rounded-2xl border border-line bg-white">
       <Visual photos={photos} stock={stock} art={art} alt={name} className="h-24 w-28 shrink-0" showSampleTag={false} sizes="112px" />
-      <div className="flex min-w-0 flex-1 items-start justify-between gap-2 p-3">
+      <div className="flex min-w-0 flex-1 items-start justify-between gap-1 p-3 pr-1">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">{label}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">{label}</p>
           <p className="truncate font-medium">{name}</p>
-          {price && <p className="text-sm text-maroon">{price}</p>}
+          {price && <p className="tabular text-sm text-primary">{price}</p>}
         </div>
         {onRemove && (
-          <button onClick={onRemove} className="rounded-full p-1 text-ink-soft hover:bg-cream" aria-label={`Remove ${name}`}>
-            <X size={16} />
+          <button
+            type="button"
+            onClick={onRemove}
+            className="-mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-soft hover:bg-muted hover:text-ink"
+            aria-label={`Remove ${name}`}
+          >
+            <X size={18} aria-hidden />
           </button>
         )}
       </div>
@@ -436,7 +542,7 @@ function Summary({
 
 function Line({ label, value }: { label: string; value: string }) {
   return (
-    <div className="mt-2 flex justify-between text-sm">
+    <div className="mt-2 flex justify-between gap-3">
       <span className="text-ink-soft">{label}</span>
       <span>{value}</span>
     </div>

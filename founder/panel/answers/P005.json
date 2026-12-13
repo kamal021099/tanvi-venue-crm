@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I don't know this company, and you want all my bookings, my rates and my families' phone numbers on your app. Free month or not, I won't sign anything until my CA or my nephew has checked who you are, and that won't happen this week.",
+  "objection": "Who are you people? If you shut down in a year or sell my customers' numbers to some other hall or decorator, my register is gone and my name is spoiled. Small app companies come and go.",
+  "would_change_my_mind": "If my CA looks at it and says it's fine, and I can talk to another hall owner in Kanpur I know who has used it for a full season without trouble.",
+  "price_too_cheap": 299,
+  "price_cheap": 799,
+  "price_expensive": 1999,
+  "price_too_expensive": 3500
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "I take booking calls on my own mobile across two-three halls and a double-booked date is the one mistake that really costs me, so a clash warning plus discount alerts is worth trying. The first month free with the register running alongside means I risk nothing, and I like showing new apps to other owners.",
+  "objection": "Will it work when internet is poor? If a family is standing in my office and the app won't load or the clash check fails because of no signal, I'm back to the register and the app is useless.",
+  "would_change_my_mind": "If in the trial month the calendar does not open or save bookings when the network is weak, I stop and stay with the register.",
+  "price_too_cheap": 300,
+  "price_cheap": 800,
+  "price_expensive": 2500,
+  "price_too_expensive": 4000
+}

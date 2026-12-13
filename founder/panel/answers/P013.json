@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "My register works, but it doesn't tell me when a manager gives Rs 20,000 off or pockets an advance. An alert on my phone for every advance and discount, plus a cap they can't cross, is the part I'd actually pay for. And since the first month is free with the register still running, I lose nothing by trying it.",
+  "objection": "The app only knows what my staff type into it. If a family hands over cash and nobody enters it, I'm no better off than with the diary, and now I'm paying Rs 1,499 to feel safe when I'm not.",
+  "would_change_my_mind": "If after the free month the alerts haven't caught anything my register missed, or my staff are working around it, I stop paying.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 2999,
+  "price_too_expensive": 5000
+}

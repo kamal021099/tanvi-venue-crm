@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My register works and my staff know it. The discount approval sounds good, but the cash I worry about is cash that never gets written anywhere, and if they don't write it in the register they won't type it into an app either.",
+  "objection": "An app only knows what my staff put into it. The money that leaks is the money nobody records, so I would be paying every month and still chasing advances by phone like now.",
+  "would_change_my_mind": "If it were set up so a family can only get a receipt from the app, and every advance or discount sends an alert to my own phone right away, so nothing is taken without me seeing it.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 3000,
+  "price_too_expensive": 5000
+}

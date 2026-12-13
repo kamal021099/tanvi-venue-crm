@@ -8,14 +8,17 @@ import { ArtTile } from "./Visual";
 
 const MAX = 6;
 
-function Thumb({ id, onRemove }: { id: string; onRemove: () => void }) {
+function Thumb({ id, n, onRemove }: { id: string; n: number; onRemove: () => void }) {
   const url = usePhotoUrl(id);
   return (
-    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-line">
+    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-line">
       {/* eslint-disable-next-line @next/next/no-img-element -- local blob URL */}
-      {url && <img src={url} alt="" className="h-full w-full object-cover" />}
-      <button type="button" onClick={onRemove} className="absolute right-0.5 top-0.5 rounded-full bg-black/50 p-0.5 text-white" aria-label="Remove photo">
-        <X size={12} />
+      {url && <img src={url} alt={`Photo ${n}`} className="h-full w-full object-cover" />}
+      {/* 44px hit area, small visible chip in the corner */}
+      <button type="button" onClick={onRemove} className="absolute right-0 top-0 flex h-11 w-11 items-start justify-end p-1" aria-label={`Remove photo ${n}`}>
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink/75 text-white">
+          <X size={14} aria-hidden />
+        </span>
       </button>
     </div>
   );
@@ -52,13 +55,14 @@ export function PhotoManager({
 
   return (
     <div>
-      <span className="mb-1 block text-xs font-medium text-ink-soft">Photos for the client showcase</span>
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        {photos.length === 0 && <ArtTile art={art} className="h-16 w-16 shrink-0 rounded-xl [&_svg]:scale-50" />}
-        {photos.map((id) => (
+      <span className="mb-1 block text-sm font-medium text-ink">Photos for the client showcase</span>
+      <div className="flex gap-2 overflow-x-auto pb-1 pt-1">
+        {photos.length === 0 && <ArtTile art={art} className="h-20 w-20 shrink-0 rounded-xl [&_svg]:scale-50" />}
+        {photos.map((id, i) => (
           <Thumb
             key={id}
             id={id}
+            n={i + 1}
             onRemove={() => {
               deletePhoto(id);
               onChange(photos.filter((p) => p !== id));
@@ -70,14 +74,20 @@ export function PhotoManager({
             type="button"
             onClick={() => input.current?.click()}
             disabled={busy}
-            className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-dashed border-ink-soft/40 text-[10px] text-ink-soft"
+            aria-busy={busy}
+            className="flex h-20 w-20 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line-strong text-xs font-medium text-ink-soft transition-colors duration-150 hover:border-primary hover:text-primary"
           >
-            <ImagePlus size={18} />
-            {busy ? "Adding…" : "Add"}
+            <ImagePlus size={20} aria-hidden />
+            {busy ? "Adding…" : "Add photo"}
           </button>
         )}
       </div>
-      {error && <p className="mt-1 text-xs text-red-700">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-1 text-xs font-medium text-danger-ink">
+          {error}
+        </p>
+      )}
+      <p className="mt-1 text-xs text-ink-soft">Up to {MAX} photos. Stored on this device only.</p>
       <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => add(e.target.files)} />
     </div>
   );

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { subDays } from "date-fns";
+import { Lock, Wallet } from "lucide-react";
 import { BookingSheet } from "@/components/BookingSheet";
-import { Card, Empty, SectionTitle } from "@/components/ui";
+import { Empty, PageTitle, SectionTitle, Stat } from "@/components/ui";
 import { dueFor, paidFor, quoteTotals } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
 import { money, shortDate, ymd } from "@/lib/utils";
@@ -24,16 +25,17 @@ export default function DuesPage() {
 
   return (
     <div>
-      <h1 className="mt-3 font-serif text-xl font-semibold">Advances & dues</h1>
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        <Card className="p-3">
-          <p className="text-xl font-semibold text-maroon">{money(total)}</p>
-          <p className="text-[11px] text-ink-soft">Outstanding</p>
-        </Card>
-        <Card className="p-3">
-          <p className="text-xl font-semibold">{role === "owner" ? money(collected30) : "—"}</p>
-          <p className="text-[11px] text-ink-soft">Collected, last 30 days{role !== "owner" && " (owner only)"}</p>
-        </Card>
+      <PageTitle>Advances & dues</PageTitle>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <Stat label="Outstanding" value={money(total)} tone={total > 0 ? "alert" : undefined} />
+        {role === "owner" ? (
+          <Stat label="Collected, last 30 days" value={money(collected30)} />
+        ) : (
+          <div className="flex flex-col justify-center rounded-2xl border border-dashed border-line-strong p-3 text-xs text-ink-soft">
+            <Lock size={16} className="mb-1" aria-hidden />
+            Collections are visible to the owner only.
+          </div>
+        )}
       </div>
 
       <SectionTitle>Balance due by event</SectionTitle>
@@ -43,48 +45,60 @@ export default function DuesPage() {
           const paid = paidFor(b.id, payments);
           const pct = Math.round((paid / t) * 100);
           return (
-            <button key={b.id} onClick={() => setOpen(b.id)} className="w-full rounded-2xl border border-line bg-white p-3 text-left">
+            <button
+              key={b.id}
+              type="button"
+              onClick={() => setOpen(b.id)}
+              className="w-full rounded-2xl border border-line bg-white p-3 text-left transition-colors duration-150 hover:border-primary/30 active:bg-muted"
+            >
               <div className="flex justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{b.clientName}</p>
-                  <p className="text-xs text-ink-soft">
+                  <p className="text-sm text-ink-soft">
                     {shortDate(b.date)} · {b.quote.hallName}
                     {b.date < today && " · event done"}
                   </p>
                 </div>
-                <p className="shrink-0 font-semibold text-maroon">{money(dueFor(b, payments))}</p>
+                <p className="tabular shrink-0 font-semibold text-primary">{money(dueFor(b, payments))}</p>
               </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream">
-                <div className="h-full rounded-full bg-emerald-600" style={{ width: `${pct}%` }} />
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted" aria-hidden>
+                <div className="h-full rounded-full bg-success" style={{ width: `${pct}%` }} />
               </div>
-              <p className="mt-1 text-[11px] text-ink-soft">
+              <p className="tabular mt-1 text-xs text-ink-soft">
                 {money(paid)} of {money(t)} paid ({pct}%)
               </p>
             </button>
           );
         })}
-        {withDue.length === 0 && <Empty>No pending dues.</Empty>}
+        {withDue.length === 0 && <Empty icon={Wallet}>No pending dues.</Empty>}
       </div>
 
       {role === "owner" && (
         <>
           <SectionTitle>Recent payments</SectionTitle>
-          <div className="divide-y divide-line rounded-2xl border border-line bg-white">
+          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
             {recent.map((p) => {
               const b = bookings.find((x) => x.id === p.bookingId);
               return (
-                <button key={p.id} onClick={() => b && setOpen(b.id)} className="flex w-full justify-between gap-2 p-3 text-left text-sm">
-                  <div className="min-w-0">
-                    <p className="truncate font-medium">{b?.clientName ?? "—"}</p>
-                    <p className="text-xs text-ink-soft">
-                      {p.receiptNo} · {p.mode.toUpperCase()} · {shortDate(p.date)} · by {p.receivedBy}
-                    </p>
-                  </div>
-                  <span className="shrink-0 font-medium">{money(p.amount)}</span>
-                </button>
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    onClick={() => b && setOpen(b.id)}
+                    disabled={!b}
+                    className="flex min-h-14 w-full items-center justify-between gap-3 p-3 text-left hover:bg-muted/60"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{b?.clientName ?? "Deleted booking"}</p>
+                      <p className="truncate text-xs text-ink-soft">
+                        {p.receiptNo} · {p.mode.toUpperCase()} · {shortDate(p.date)} · by {p.receivedBy}
+                      </p>
+                    </div>
+                    <span className="tabular shrink-0 font-semibold">{money(p.amount)}</span>
+                  </button>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </>
       )}
 

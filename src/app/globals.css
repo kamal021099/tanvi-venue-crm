@@ -1,20 +1,123 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens — source of truth is design-system/tanvi-venue-crm/MASTER.md.
+ * Components use these semantic names only; no raw hex or Tailwind palette
+ * colours (amber-500, emerald-600, …) in components.
+ * Every text/background pair below was checked to WCAG AA (4.5:1 text, 3:1 UI).
+ */
 @theme {
-  --color-maroon: #8a1c2b;
-  --color-maroon-dark: #6e1522;
-  --color-marigold: #e8a317;
-  --color-cream: #faf6ef;
-  --color-ink: #2a1f1a;
-  --color-ink-soft: #7a6a5f;
-  --color-line: #e8dfd2;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  /* Palette: "Mulberry & Saffron". Role names, not colour names, so a re-theme only edits this block. */
+
+  /* Brand */
+  --color-primary: #5b2155; /* mulberry — primary actions, active nav, selection; 11.7:1 with white */
+  --color-primary-dark: #45183f; /* primary hover/pressed */
+  --color-primary-soft: #f5eaf3; /* selected rows, active nav pill, brand tint */
+  --color-accent: #f2a93b; /* saffron — client-facing CTAs ("Show client", "Hold date"); ink text only, 8.4:1 */
+  --color-accent-soft: #fdf1dc;
+
+  /* Surfaces & text (neutrals carry a faint plum tint to sit with the primary) */
+  --color-canvas: #faf8f6; /* app background */
+  --color-muted: #f1ece8; /* subtle fills: chips, inset rows, date tiles */
+  --color-ink: #231b24; /* primary text — 15.8:1 on canvas */
+  --color-ink-soft: #5e5461; /* secondary text — 6.8:1 on canvas, 6.1:1 on muted */
+  --color-line: #e7e0e4; /* decorative dividers and card borders only (not for controls) */
+  --color-line-strong: #958a94; /* input/control borders, use at full strength — 3.3:1 on white */
+
+  /* Status: soft background + -ink text, or solid + white text */
+  --color-success: #1d7348;
+  --color-success-soft: #e2f3ea;
+  --color-success-ink: #17603c;
+  --color-warning: #9a5200;
+  --color-warning-soft: #fdf0d9;
+  --color-warning-ink: #7d4300;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fce8e6;
+  --color-danger-ink: #921c16;
+  --color-info-soft: #e3eefa; /* enquiry: new */
+  --color-info-ink: #1d4f7a;
+  --color-quoted-soft: #dff2f0; /* enquiry: quoted (teal, kept apart from the mulberry primary) */
+  --color-quoted-ink: #0f5e58;
+  --color-neutral-soft: #eeeaec; /* completed / lost */
+  --color-neutral-ink: #554c57;
+  --color-whatsapp: #13723f; /* WhatsApp actions — 6.0:1 with white */
+  --color-whatsapp-dark: #0e5a31;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-sheet-in: sheet-in 220ms var(--ease-out-soft);
+  --animate-fade-in: fade-in 160ms ease-out;
+
+  @keyframes sheet-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
-body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+/* Fonts come from next/font in layout.tsx as CSS variables. */
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  /* Money and dates line up in lists and totals. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Visible keyboard focus everywhere; mouse/touch clicks stay clean. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label:has(> input[type="checkbox"]) {
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--color-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {

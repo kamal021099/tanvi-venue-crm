@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "It is peak season and my manager and staff are running from one function to the next; I am not putting a new app in their hands right now, even for free. Rs 1,499 is nothing for me, but the trouble is getting the staff to use it, not the money.",
+  "objection": "My staff are not good with apps. They live on WhatsApp and the register. If they have to open a separate app to block a date, they will just write it in the register and tell me later, and then I have two records that don't match.",
+  "would_change_my_mind": "If your person comes back in March when the season slows, and my staff can block and check dates by sending a WhatsApp message instead of learning a new app, I would try the free month.",
+  "price_too_cheap": 299,
+  "price_cheap": 799,
+  "price_expensive": 2500,
+  "price_too_expensive": 5000
+}

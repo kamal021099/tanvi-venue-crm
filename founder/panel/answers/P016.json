@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My register, phone and WhatsApp cost me nothing and my manager already knows them. The free month is fine to try, but I am not paying Rs 1,499 every month for something my staff will stop opening once you leave.",
+  "objection": "My staff are not good with apps. Families come in person and haggle at the counter, and nobody is going to stop and type it into a phone. Then I am paying for an empty calendar and still checking the register.",
+  "would_change_my_mind": "If after the free month my manager is actually using it every day without calling me, and it has caught at least one real clash or stopped a discount I did not approve, and the price comes down to around Rs 799.",
+  "price_too_cheap": 199,
+  "price_cheap": 499,
+  "price_expensive": 999,
+  "price_too_expensive": 1999
+}

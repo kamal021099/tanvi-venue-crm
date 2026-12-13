@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "It's peak wedding season and my register plus WhatsApp works well enough that I won't move my bookings into a new app right now. The day it loses a booking or my phone dies, two families turn up on the same date, and that's my name ruined.",
+  "objection": "What if the app loses my bookings or the phone gets lost or stolen? With the paper register at least I know where everything is.",
+  "would_change_my_mind": "Proof that everything is backed up off my phone, so I can log in on a new phone and see every booking, plus a daily WhatsApp summary of my bookings, offered after the season when I have time to try it.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 2499,
+  "price_too_expensive": 4999
+}

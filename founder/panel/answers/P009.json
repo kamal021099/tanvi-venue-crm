@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "I like trying new apps, and with free setup, the register running alongside and nothing to pay until a full month live, I risk very little. If it really stops me forgetting a pencil hold or chasing an advance I already got, Rs 1,499 is nothing for my hall.",
+  "objection": "My register works and my staff know it. If they find the app slower than writing in the diary during a busy enquiry call, they will quietly go back to paper and I will be paying for two systems.",
+  "would_change_my_mind": "If in the first month my staff keep skipping the app or it shows a date clash the register did not have, I would drop it.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 2999,
+  "price_too_expensive": 5000
+}

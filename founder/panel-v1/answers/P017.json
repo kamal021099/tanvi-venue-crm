@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I already sit in the hall myself and haggle with every family, so the register and my own eyes do the job. The cash I worry about is the cash a staff member never writes down, and an app cannot catch money nobody enters, so Rs 1,999 a month is a cost I can avoid.",
+  "objection": "If my manager takes a cash advance and doesn't enter it, the app shows nothing, same as the register. I would be paying every month for a nicer calendar, not for stopping the leakage.",
+  "would_change_my_mind": "If every advance had to send a WhatsApp receipt from the app to the family and a copy to my phone, so families would expect that receipt and complain when it didn't arrive, and my staff couldn't give any discount without my OK on my phone.",
+  "price_too_cheap": 199,
+  "price_cheap": 499,
+  "price_expensive": 1500,
+  "price_too_expensive": 3000
+}

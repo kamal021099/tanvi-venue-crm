@@ -1,0 +1,26 @@
+{
+  "business": "Venue Bookings (Clash-Free Calendar). ALL COSTS ARE ESTIMATES, not quotes. Unit = one paying venue for one month; days_per_month=1 so 'per day' columns read as paying venues.",
+  "unit": "venue-month",
+  "price": 1499,
+  "variable": [
+    {"label": "Cloud hosting, database, backup per venue (estimate)", "cost": 120},
+    {"label": "WhatsApp/SMS messaging per venue (estimate)", "cost": 150},
+    {"label": "Payment/collection fee ~2% (estimate)", "cost": 30},
+    {"label": "Support time per venue (estimate)", "cost": 100}
+  ],
+  "fixed_monthly": [
+    {"label": "Founder living draw (estimate, founder to set)", "cost": 30000},
+    {"label": "Software, domain, monitoring, tools (estimate)", "cost": 3000},
+    {"label": "Travel and printing for demos and setup visits (estimate)", "cost": 6000}
+  ],
+  "startup": [
+    {"label": "Demo tablet and phone (estimate)", "cost": 20000},
+    {"label": "Legal: terms, privacy, data-protection check (estimate)", "cost": 25000},
+    {"label": "Backend build, security review, contractor help (estimate)", "cost": 60000},
+    {"label": "Launch collateral and pilot setup (estimate)", "cost": 10000}
+  ],
+  "days_per_month": 1,
+  "capacity_per_day": 60,
+  "plan_per_day": 40,
+  "ramp_per_day": [0, 2, 4, 6, 8, 11, 14, 17, 20, 24, 28, 32]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "I take most booking calls on my own mobile and a double-promised date across my halls is my worst nightmare, so one calendar with clash warnings and auto-released pencil holds is worth trying, especially since you load my rates and bookings and the first month is free. I'll start the trial, but I'll only keep paying after 30 days if it holds up in real use.",
+  "objection": "Will it work when internet is poor? If I'm at the lawn with one bar of signal and a family is on the phone, I need to see and block the date right then, not watch a spinner. Nothing in the pitch says it works offline.",
+  "would_change_my_mind": "If it fails to show the calendar or save a hold when the network drops during the trial, I cancel. Confirmed offline mode that syncs later would make me pay for all my halls without a second thought.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 2999,
+  "price_too_expensive": 5000
+}

@@ -1,0 +1,35 @@
+{
+  "business": "Venue Bookings: a phone booking app for banquet halls and wedding lawns (ASSUMED target and price, not confirmed by the founder)",
+  "target": "Owners or managers of owner-run banquet halls and wedding lawns with 1 to 3 halls in tier-2/3 Indian cities (e.g. Kanpur), who run bookings on a paper register, phone calls and WhatsApp",
+  "where": "Kanpur and similar cities in Uttar Pradesh, India",
+  "age": [30, 62],
+  "segments": [
+    {"name": "Single-hall owner-operator", "share": 0.50, "income": [600000, 1800000]},
+    {"name": "Two-to-three hall owner with a manager", "share": 0.35, "income": [1800000, 5000000]},
+    {"name": "Manager or family member who runs the desk", "share": 0.15, "income": [300000, 900000]}
+  ],
+  "behaviours": [
+    {"name": "Register loyalist", "share": 0.20, "how": "Has run bookings in the same diary for years and trusts it more than any phone app."},
+    {"name": "WhatsApp-native", "share": 0.20, "how": "Does most business on WhatsApp and would try anything that works inside it."},
+    {"name": "Owner who fears staff leakage", "share": 0.15, "how": "Worries staff give discounts or take cash that never reaches the books."},
+    {"name": "Price-sensitive", "share": 0.15, "how": "Asks the cheapest price first and compares with free options."},
+    {"name": "Relies on a nephew or accountant", "share": 0.10, "how": "Would only decide after a trusted relative or CA approves it."},
+    {"name": "Early adopter", "share": 0.10, "how": "Likes trying new apps and shows them to other owners."},
+    {"name": "Busy-season skeptic", "share": 0.10, "how": "Will not change anything in the wedding season, only in the off months."}
+  ],
+  "objections": [
+    "My register works and my staff know it",
+    "What if the app loses my bookings or the phone is lost?",
+    "Rs per month is a cost I can avoid",
+    "I do not trust an unknown small company with my customers' details",
+    "My staff are not good with apps",
+    "Who will enter all my existing bookings and rates?",
+    "Will it work when internet is poor?"
+  ],
+  "habits": [
+    "you take most booking calls on your own mobile",
+    "you note pencil holds in a diary and chase advances by phone",
+    "the wedding season (Nov to Feb, Apr to Jun) keeps you busy and unwilling to try new things",
+    "families visit in person to see the hall and haggle on the rate"
+  ]
+}

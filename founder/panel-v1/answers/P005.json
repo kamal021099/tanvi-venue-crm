@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The money is not the problem, but I am not handing my families' names, numbers and booking dates to some unknown app company because of one pitch. My register and my phone have worked for years, and nothing goes in until my CA or my nephew has looked at it and said it is safe.",
+  "objection": "Who are these people, where does my customers' data go, and what happens to my bookings if this small company shuts down or leaks it? I also do not want them loading my rates and bookings themselves.",
+  "would_change_my_mind": "My CA or nephew checking it and approving it, ideally after another hall owner I know in my city has used it for a full season without trouble, plus a clear written promise that the data is mine and I can export it any time.",
+  "price_too_cheap": 300,
+  "price_cheap": 800,
+  "price_expensive": 2500,
+  "price_too_expensive": 5000
+}

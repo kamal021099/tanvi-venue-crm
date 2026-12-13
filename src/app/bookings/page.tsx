@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { ListChecks, Search } from "lucide-react";
 import { BookingSheet } from "@/components/BookingSheet";
-import { Empty, Input, StatusBadge } from "@/components/ui";
+import { Chips, Empty, Input, ListRow, PageTitle, Pill, StatusBadge } from "@/components/ui";
 import { dueFor } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
-import { cn, money, shortDate, SLOT_LABEL, ymd } from "@/lib/utils";
+import { money, shortDate, SLOT_LABEL, ymd } from "@/lib/utils";
 
 const tabs = ["Upcoming", "Pencil", "Past", "Cancelled"] as const;
 
@@ -29,55 +29,56 @@ export default function BookingsPage() {
 
   return (
     <div>
-      <h1 className="mt-3 font-serif text-xl font-semibold">Bookings</h1>
+      <PageTitle>Bookings</PageTitle>
       <div className="relative mt-3">
-        <Search size={16} className="absolute left-3 top-3 text-ink-soft" />
-        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, phone, event" className="pl-9" />
+        <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft" aria-hidden />
+        <Input
+          type="search"
+          aria-label="Search bookings"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search name, phone, event"
+          className="pl-10"
+        />
       </div>
-      <div className="mt-3 flex gap-2 overflow-x-auto">
-        {tabs.map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={cn(
-              "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium",
-              tab === t ? "border-maroon bg-maroon text-white" : "border-line bg-white text-ink-soft",
-            )}
-          >
-            {t}
-          </button>
-        ))}
+      <div className="mt-3">
+        <Chips label="Show" options={tabs} value={tab} onChange={setTab} />
       </div>
 
+      <p className="sr-only" aria-live="polite">
+        {list.length} {list.length === 1 ? "booking" : "bookings"}
+      </p>
       <div className="mt-3 space-y-2">
         {list.map((b) => {
           const due = dueFor(b, payments);
+          const [day, mon] = shortDate(b.date).split(" ");
           return (
-            <button
+            <ListRow
               key={b.id}
               onClick={() => setOpen(b.id)}
-              className="flex w-full items-center gap-3 rounded-2xl border border-line bg-white p-3 text-left hover:border-maroon/30"
-            >
-              <div className="w-12 shrink-0 rounded-xl bg-cream py-1.5 text-center">
-                <p className="text-[10px] font-semibold uppercase text-maroon">{shortDate(b.date).split(" ")[1]}</p>
-                <p className="text-lg font-semibold leading-none">{shortDate(b.date).split(" ")[0]}</p>
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{b.clientName}</p>
-                <p className="truncate text-xs text-ink-soft">
+              lead={
+                <span className="flex w-12 shrink-0 flex-col items-center rounded-xl bg-muted py-1.5" aria-hidden>
+                  <span className="text-xs font-semibold uppercase text-primary">{mon}</span>
+                  <span className="tabular text-lg font-semibold leading-none">{day}</span>
+                </span>
+              }
+              title={b.clientName}
+              sub={
+                <>
+                  <span className="sr-only">{shortDate(b.date)} · </span>
                   {b.eventType} · {b.quote.hallName} · {SLOT_LABEL[b.slot]}
-                </p>
-              </div>
-              <div className="shrink-0 text-right">
-                <StatusBadge status={b.status} />
-                {(b.status === "confirmed" || b.status === "completed") && due > 0 && (
-                  <p className="mt-1 text-[11px] font-semibold text-maroon">{money(due)} due</p>
-                )}
-              </div>
-            </button>
+                </>
+              }
+              right={
+                <span className="flex flex-col items-end gap-1">
+                  <StatusBadge status={b.status} />
+                  {(b.status === "confirmed" || b.status === "completed") && due > 0 && <Pill tone="brand">{money(due)} due</Pill>}
+                </span>
+              }
+            />
           );
         })}
-        {list.length === 0 && <Empty>No bookings here.</Empty>}
+        {list.length === 0 && <Empty icon={ListChecks}>{q ? `No bookings match “${q}”.` : "No bookings here."}</Empty>}
       </div>
 
       <BookingSheet bookingId={open} onClose={() => setOpen(null)} />

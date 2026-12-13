@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { addDays, differenceInCalendarDays, parseISO } from "date-fns";
-import { ChevronRight, Phone } from "lucide-react";
+import { CalendarCheck, CalendarClock, ChevronRight, MessageCircle, Phone, PhoneCall, Timer } from "lucide-react";
 import { BookingSheet } from "@/components/BookingSheet";
-import { Card, Empty, SectionTitle, StatusBadge } from "@/components/ui";
+import { Card, Empty, ListRow, Pill, PageTitle, SectionTitle, Stat, StatusBadge, sectionLinkClass } from "@/components/ui";
 import { dueFor } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
 import { money, prettyDate, shortDate, SLOT_LABEL, waLink, ymd } from "@/lib/utils";
@@ -36,12 +36,12 @@ export default function HomePage() {
 
   return (
     <div>
-      <p className="mt-3 text-sm text-ink-soft">{prettyDate(today)}</p>
+      <PageTitle sub={prettyDate(today)}>{greeting()}</PageTitle>
 
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className="mt-4 grid grid-cols-3 gap-2">
         <Stat label="Events today" value={String(todays.length)} />
-        <Stat label="Holds expiring" value={String(expiring.length)} warn={expiring.length > 0} />
-        <Stat label="Calls due" value={String(calls.length)} warn={calls.length > 0} />
+        <Stat label="Holds expiring" value={String(expiring.length)} tone={expiring.length > 0 ? "alert" : undefined} />
+        <Stat label="Calls due" value={String(calls.length)} tone={calls.length > 0 ? "alert" : undefined} />
       </div>
 
       {role === "owner" && approvals.length > 0 && (
@@ -49,7 +49,13 @@ export default function HomePage() {
           <SectionTitle>Needs your approval</SectionTitle>
           <div className="space-y-2">
             {approvals.map((b) => (
-              <Row key={b.id} onClick={() => setOpen(b.id)} title={b.clientName} sub={`${b.quote.discountPct}% discount requested · ${shortDate(b.date)}`} right={<StatusBadge status="pencil" />} />
+              <ListRow
+                key={b.id}
+                onClick={() => setOpen(b.id)}
+                title={b.clientName}
+                sub={`${b.quote.discountPct}% discount requested · ${shortDate(b.date)}`}
+                right={<Pill tone="warning">Approve?</Pill>}
+              />
             ))}
           </div>
         </>
@@ -57,68 +63,104 @@ export default function HomePage() {
 
       <SectionTitle>Today</SectionTitle>
       {todays.length === 0 ? (
-        <Empty>No events today.</Empty>
+        <Empty icon={CalendarCheck}>No events today.</Empty>
       ) : (
         <div className="space-y-2">
           {todays.map((b) => (
-            <Row key={b.id} onClick={() => setOpen(b.id)} title={`${b.clientName} · ${b.eventType}`} sub={`${b.quote.hallName} · ${SLOT_LABEL[b.slot]} · ${b.guests} guests`} right={<span className="text-xs font-semibold text-maroon">{money(dueFor(b, payments))} due</span>} />
+            <ListRow
+              key={b.id}
+              onClick={() => setOpen(b.id)}
+              title={`${b.clientName} · ${b.eventType}`}
+              sub={`${b.quote.hallName} · ${SLOT_LABEL[b.slot]} · ${b.guests} guests`}
+              right={dueFor(b, payments) > 0 ? <Pill tone="brand">{money(dueFor(b, payments))} due</Pill> : undefined}
+            />
           ))}
         </div>
       )}
 
       <SectionTitle>Pencil holds expiring</SectionTitle>
       {expiring.length === 0 ? (
-        <Empty>No holds expiring in the next 2 days.</Empty>
+        <Empty icon={Timer}>No holds expiring in the next 2 days.</Empty>
       ) : (
         <div className="space-y-2">
           {expiring.map((b) => {
             const left = differenceInCalendarDays(parseISO(b.pencilExpiresOn!), new Date());
             return (
-              <Row key={b.id} onClick={() => setOpen(b.id)} title={b.clientName} sub={`${shortDate(b.date)} · ${b.quote.hallName} · ${SLOT_LABEL[b.slot]}`} right={<span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800">{left <= 0 ? "Today" : left === 1 ? "Tomorrow" : `${left} days`}</span>} />
+              <ListRow
+                key={b.id}
+                onClick={() => setOpen(b.id)}
+                title={b.clientName}
+                sub={`${shortDate(b.date)} · ${b.quote.hallName} · ${SLOT_LABEL[b.slot]}`}
+                right={<Pill tone="danger">{left <= 0 ? "Ends today" : left === 1 ? "Ends tomorrow" : `${left} days left`}</Pill>}
+              />
             );
           })}
         </div>
       )}
 
-      <SectionTitle action={<Link href="/enquiries" className="text-xs text-maroon">All</Link>}>Calls to make</SectionTitle>
+      <SectionTitle action={<Link href="/enquiries" className={sectionLinkClass}>All enquiries <ChevronRight size={16} aria-hidden /></Link>}>
+        Calls to make
+      </SectionTitle>
       {calls.length === 0 ? (
-        <Empty>No calls due.</Empty>
+        <Empty icon={PhoneCall}>No calls due.</Empty>
       ) : (
         <div className="space-y-2">
-          {calls.map((e) => (
-            <Card key={e.id} className="flex items-center justify-between gap-3 p-3">
-              <div className="min-w-0">
-                <p className="truncate font-medium">{e.name}</p>
-                <p className="truncate text-xs text-ink-soft">
-                  {e.eventType}
-                  {e.eventDate && ` · ${shortDate(e.eventDate)}`}
-                  {e.nextCallOn! < today && " · overdue"}
-                </p>
-              </div>
-              <div className="flex gap-1">
-                <a href={`tel:${e.phone}`} className="rounded-full bg-cream p-2 text-maroon" aria-label="Call">
-                  <Phone size={16} />
-                </a>
-                <a href={waLink(e.phone, `Namaste ${e.name}, `)} target="_blank" rel="noreferrer" className="rounded-full bg-cream px-3 py-2 text-xs font-semibold text-[#1f9d55]">
-                  WA
-                </a>
-              </div>
-            </Card>
+          {calls.map((e) => {
+            const overdue = e.nextCallOn! < today;
+            return (
+              <Card key={e.id} className="flex items-center justify-between gap-3 p-3">
+                <div className="min-w-0">
+                  <p className="truncate font-medium">{e.name}</p>
+                  <p className="truncate text-sm text-ink-soft">
+                    {e.eventType}
+                    {e.eventDate && ` · ${shortDate(e.eventDate)}`}
+                  </p>
+                  {overdue && <p className="text-xs font-semibold text-danger-ink">Overdue since {shortDate(e.nextCallOn!)}</p>}
+                </div>
+                <div className="flex shrink-0 gap-1.5">
+                  <a href={`tel:${e.phone}`} className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary-soft text-primary hover:bg-primary hover:text-white" aria-label={`Call ${e.name}`}>
+                    <Phone size={18} aria-hidden />
+                  </a>
+                  <a
+                    href={waLink(e.phone, `Namaste ${e.name}, `)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-success-soft text-whatsapp hover:bg-whatsapp hover:text-white"
+                    aria-label={`WhatsApp ${e.name}`}
+                  >
+                    <MessageCircle size={18} aria-hidden />
+                  </a>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+
+      <SectionTitle action={<Link href="/bookings" className={sectionLinkClass}>All bookings <ChevronRight size={16} aria-hidden /></Link>}>
+        Next 7 days
+      </SectionTitle>
+      {upcoming.length === 0 ? (
+        <Empty icon={CalendarClock}>Nothing in the next week.</Empty>
+      ) : (
+        <div className="space-y-2">
+          {upcoming.map((b) => (
+            <ListRow
+              key={b.id}
+              onClick={() => setOpen(b.id)}
+              title={b.clientName}
+              sub={`${shortDate(b.date)} · ${b.quote.hallName} · ${SLOT_LABEL[b.slot]}`}
+              right={<StatusBadge status={b.status} />}
+            />
           ))}
         </div>
       )}
 
-      <SectionTitle action={<Link href="/bookings" className="text-xs text-maroon">All</Link>}>Next 7 days</SectionTitle>
-      <div className="space-y-2">
-        {upcoming.map((b) => (
-          <Row key={b.id} onClick={() => setOpen(b.id)} title={b.clientName} sub={`${shortDate(b.date)} · ${b.quote.hallName} · ${SLOT_LABEL[b.slot]}`} right={<StatusBadge status={b.status} />} />
-        ))}
-        {upcoming.length === 0 && <Empty>Nothing in the next week.</Empty>}
-      </div>
-
       {role === "owner" && (
         <>
-          <SectionTitle action={<Link href="/dues" className="text-xs text-maroon">Details</Link>}>Money</SectionTitle>
+          <SectionTitle action={<Link href="/dues" className={sectionLinkClass}>Details <ChevronRight size={16} aria-hidden /></Link>}>
+            Money
+          </SectionTitle>
           <div className="grid grid-cols-2 gap-2">
             <Stat label="Due this week" value={money(dueThisWeek)} />
             <Stat label="Total outstanding" value={money(outstanding)} />
@@ -131,26 +173,7 @@ export default function HomePage() {
   );
 }
 
-function Stat({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
-  return (
-    <Card className="p-3">
-      <p className={`text-xl font-semibold ${warn ? "text-maroon" : ""}`}>{value}</p>
-      <p className="text-[11px] text-ink-soft">{label}</p>
-    </Card>
-  );
-}
-
-function Row({ title, sub, right, onClick }: { title: string; sub: string; right?: React.ReactNode; onClick: () => void }) {
-  return (
-    <button onClick={onClick} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-line bg-white p-3 text-left hover:border-maroon/30">
-      <div className="min-w-0">
-        <p className="truncate font-medium">{title}</p>
-        <p className="truncate text-xs text-ink-soft">{sub}</p>
-      </div>
-      <div className="flex shrink-0 items-center gap-1">
-        {right}
-        <ChevronRight size={16} className="text-ink-soft" />
-      </div>
-    </button>
-  );
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 }

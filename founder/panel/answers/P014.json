@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I have run this hall from one register for years and we have not double-booked a family yet. The price is nothing to me, but I am not putting my desk on a phone app that my staff will fumble while a family is sitting there haggling.",
+  "objection": "My staff are not good with apps. If the phone and the register ever show different things, I won't know which one to trust, and I would rather have the one I can hold in my hand.",
+  "would_change_my_mind": "Seeing another hall owner in Kanpur I know run it through a full wedding season with no mix-ups, and my own desk staff telling me it is easier than the register.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 2999,
+  "price_too_expensive": 5000
+}

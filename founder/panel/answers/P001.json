@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My register has run three halls for years and my manager and staff know it by heart. I don't have a clash problem big enough to make everyone learn a phone app, even if the first month is free.",
+  "objection": "If the phone or the app fails on a busy wedding-season day, I lose the dates, and my staff will make mistakes switching between the app and the diary.",
+  "would_change_my_mind": "If another hall owner I know in Kanpur showed me it had stopped a real double booking or caught advance money going missing, and my manager said he could run it himself.",
+  "price_too_cheap": 300,
+  "price_cheap": 800,
+  "price_expensive": 2000,
+  "price_too_expensive": 3500
+}

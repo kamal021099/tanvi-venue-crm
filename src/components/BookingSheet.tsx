@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Clock, Printer, Send, XCircle } from "lucide-react";
+import { CheckCircle2, Clock, Printer, Send, XCircle } from "lucide-react";
 import { quoteMessage, receiptMessage } from "@/lib/messages";
 import { dueFor, paidFor, quoteTotals } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
 import type { Booking, PaymentMode } from "@/lib/types";
 import { findClashes, money, prettyDate, shortDate, SLOT_LABEL, waLink, ymd } from "@/lib/utils";
 import { usePrint } from "./PrintArea";
-import { Button, Field, Input, LinkButton, Select, Sheet, StatusBadge } from "./ui";
+import { Button, Field, IconButton, Input, LinkButton, Notice, Select, Sheet, StatusBadge } from "./ui";
 
 export function BookingSheet({ bookingId, onClose }: { bookingId: string | null; onClose: () => void }) {
   const booking = useStore((s) => s.bookings.find((b) => b.id === bookingId));
@@ -63,51 +63,47 @@ function BookingDetail({ booking: b }: { booking: Booking }) {
         </span>
       </div>
 
-      <div className="rounded-2xl bg-white p-4">
+      <div className="rounded-2xl border border-line bg-white p-4">
         <p className="font-medium">{prettyDate(b.date)}</p>
         <p className="text-ink-soft">
           {b.quote.hallName} · {SLOT_LABEL[b.slot]}
         </p>
         <p className="mt-1 text-ink-soft">{b.phone}</p>
         {b.status === "pencil" && b.pencilExpiresOn && (
-          <p className="mt-2 flex items-center gap-1.5 text-amber-700">
-            <Clock size={14} /> Held until {prettyDate(b.pencilExpiresOn)}
+          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2.5 py-1 text-xs font-semibold text-warning-ink">
+            <Clock size={14} aria-hidden /> Held until {prettyDate(b.pencilExpiresOn)}
           </p>
         )}
       </div>
 
       {active && clashes.length > 0 && (
-        <div className="flex gap-2 rounded-2xl bg-red-50 p-3 text-red-800">
-          <AlertTriangle size={16} className="mt-0.5 shrink-0" />
-          <div>
-            Same hall and slot also held by{" "}
-            {clashes.map((c) => `${c.clientName} (${c.status})`).join(", ")}.
-            {b.status === "pencil" && confirmedClash && " This date is already confirmed for someone else."}
-          </div>
-        </div>
+        <Notice tone="danger">
+          Same hall and slot also held by {clashes.map((c) => `${c.clientName} (${c.status})`).join(", ")}.
+          {b.status === "pencil" && confirmedClash && " This date is already confirmed for someone else."}
+        </Notice>
       )}
 
       {approvalPending && (
-        <div className="rounded-2xl bg-amber-50 p-3 text-amber-900">
+        <Notice tone="warning">
           <p className="font-medium">
             Discount {b.quote.discountPct}% needs owner approval (staff limit {settings.staffDiscountCapPct}%)
           </p>
           {isOwner ? (
-            <div className="mt-2 flex gap-2">
-              <Button onClick={() => decideDiscount(b.id, true)} className="flex-1">
-                <CheckCircle2 size={16} /> Approve
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <Button onClick={() => decideDiscount(b.id, true)}>
+                <CheckCircle2 size={18} aria-hidden /> Approve
               </Button>
-              <Button variant="danger" onClick={() => decideDiscount(b.id, false)} className="flex-1">
-                <XCircle size={16} /> Reduce to {settings.staffDiscountCapPct}%
+              <Button variant="danger" onClick={() => decideDiscount(b.id, false)}>
+                <XCircle size={18} aria-hidden /> Reduce to {settings.staffDiscountCapPct}%
               </Button>
             </div>
           ) : (
-            <p className="mt-1 text-xs">Waiting for the owner. Switch to Owner view to try it.</p>
+            <p className="mt-1">Waiting for the owner. Switch to Owner view to try it.</p>
           )}
-        </div>
+        </Notice>
       )}
 
-      <div className="rounded-2xl bg-white p-4">
+      <div className="tabular rounded-2xl border border-line bg-white p-4">
         <Line label="Hall" value={money(t.hall)} />
         {b.quote.packageName && (
           <Line
@@ -120,12 +116,12 @@ function BookingDetail({ booking: b }: { booking: Booking }) {
         ))}
         {t.discount > 0 && <Line label={`Discount ${b.quote.discountPct}%`} value={`−${money(t.discount)}`} />}
         {t.gst > 0 && <Line label={`GST ${b.quote.gstRatePct}%`} value={money(t.gst)} />}
-        <div className="mt-2 flex justify-between border-t border-line pt-2 font-semibold">
+        <div className="mt-2 flex justify-between border-t border-line pt-2 text-base font-semibold">
           <span>Total</span>
           <span>{money(t.total)}</span>
         </div>
         <Line label="Paid" value={money(paid)} />
-        <div className="flex justify-between font-semibold text-maroon">
+        <div className="flex justify-between py-0.5 text-base font-semibold text-primary">
           <span>Balance due</span>
           <span>{money(due)}</span>
         </div>
@@ -133,25 +129,25 @@ function BookingDetail({ booking: b }: { booking: Booking }) {
 
       <div className="grid grid-cols-2 gap-2">
         <LinkButton variant="whatsapp" href={waLink(b.phone, quoteMessage(b, venue))} target="_blank" rel="noreferrer">
-          <Send size={16} /> Quote
+          <Send size={18} aria-hidden /> Send quote
         </LinkButton>
         <Button variant="secondary" onClick={() => print({ kind: "quote", bookingId: b.id })}>
-          <Printer size={16} /> Quote PDF
+          <Printer size={18} aria-hidden /> Quote PDF
         </Button>
       </div>
 
       {lastReceipt && (
-        <div className="rounded-2xl bg-emerald-50 p-3 text-emerald-900">
+        <Notice tone="success" live>
           <p className="font-medium">Payment saved{b.status === "confirmed" ? " — booking confirmed" : ""}.</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <LinkButton variant="whatsapp" href={receiptFor(lastReceipt)} target="_blank" rel="noreferrer">
-              <Send size={16} /> Send receipt
+              <Send size={18} aria-hidden /> Send receipt
             </LinkButton>
             <Button variant="secondary" onClick={() => print({ kind: "receipt", paymentId: lastReceipt })}>
-              <Printer size={16} /> Receipt PDF
+              <Printer size={18} aria-hidden /> Receipt PDF
             </Button>
           </div>
-        </div>
+        </Notice>
       )}
 
       {active && !payOpen && (
@@ -163,14 +159,16 @@ function BookingDetail({ booking: b }: { booking: Booking }) {
         <p className="-mt-2 text-center text-xs text-ink-soft">Payment unlocks after the discount is decided.</p>
       )}
       {b.status === "pencil" && confirmedClash && payOpen && (
-        <p className="text-xs text-red-700">Warning: confirming will double-book this slot.</p>
+        <Notice tone="danger" live>
+          Confirming will double-book this slot.
+        </Notice>
       )}
 
       {payOpen && (
-        <div className="space-y-3 rounded-2xl bg-white p-4">
+        <div className="space-y-3 rounded-2xl border border-line bg-white p-4">
           <div className="grid grid-cols-2 gap-2">
             <Field label="Amount (₹)">
-              <Input inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} placeholder={String(Math.round(due * 0.3))} />
+              <Input autoFocus inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} placeholder={String(Math.round(due * 0.3))} />
             </Field>
             <Field label="Mode">
               <Select value={mode} onChange={(e) => setMode(e.target.value as PaymentMode)}>
@@ -197,7 +195,12 @@ function BookingDetail({ booking: b }: { booking: Booking }) {
           <Button variant="secondary" onClick={() => extendPencil(b.id, 3)}>
             Extend hold 3 days
           </Button>
-          <Button variant="danger" onClick={() => updateBooking(b.id, { status: "cancelled" })}>
+          <Button
+            variant="danger"
+            onClick={() => {
+              if (confirm(`Release ${b.clientName}'s hold on ${prettyDate(b.date)}?`)) updateBooking(b.id, { status: "cancelled" });
+            }}
+          >
             Release date
           </Button>
         </div>
@@ -208,7 +211,13 @@ function BookingDetail({ booking: b }: { booking: Booking }) {
             Mark completed
           </Button>
           {isOwner && (
-            <Button variant="danger" onClick={() => updateBooking(b.id, { status: "cancelled" })}>
+            <Button
+              variant="danger"
+              onClick={() => {
+                if (confirm(`Cancel ${b.clientName}'s confirmed booking on ${prettyDate(b.date)}? This can't be undone.`))
+                  updateBooking(b.id, { status: "cancelled" });
+              }}
+            >
               Cancel booking
             </Button>
           )}
@@ -218,22 +227,27 @@ function BookingDetail({ booking: b }: { booking: Booking }) {
       {myPayments.length > 0 && (
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-soft">Payments</p>
-          <ul className="divide-y divide-line rounded-2xl bg-white">
+          <ul className="divide-y divide-line rounded-2xl border border-line bg-white">
             {myPayments.map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-2 p-3">
-                <div>
-                  <p className="font-medium">{money(p.amount)}</p>
+                <div className="min-w-0">
+                  <p className="tabular font-medium">{money(p.amount)}</p>
                   <p className="text-xs text-ink-soft">
                     {p.receiptNo} · {p.mode.toUpperCase()} · {shortDate(p.date)} · by {p.receivedBy}
                   </p>
                 </div>
-                <div className="flex gap-1">
-                  <a className="rounded-lg p-2 text-[#1f9d55] hover:bg-cream" href={receiptFor(p.id)} target="_blank" rel="noreferrer" aria-label="Send receipt on WhatsApp">
-                    <Send size={16} />
+                <div className="flex shrink-0">
+                  <a
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full text-whatsapp hover:bg-success-soft"
+                    href={receiptFor(p.id)}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Send receipt ${p.receiptNo} on WhatsApp`}
+                    title="Send receipt on WhatsApp"
+                  >
+                    <Send size={18} aria-hidden />
                   </a>
-                  <button className="rounded-lg p-2 text-ink-soft hover:bg-cream" onClick={() => print({ kind: "receipt", paymentId: p.id })} aria-label="Print receipt">
-                    <Printer size={16} />
-                  </button>
+                  <IconButton label={`Print receipt ${p.receiptNo}`} icon={Printer} size={18} onClick={() => print({ kind: "receipt", paymentId: p.id })} />
                 </div>
               </li>
             ))}

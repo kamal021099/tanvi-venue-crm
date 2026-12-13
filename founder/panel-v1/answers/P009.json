@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "I like trying new apps and 30 days free with my rates loaded for me costs me nothing, and pencil holds lapsing on their own plus WhatsApp receipts would save me a lot of phone chasing. If my staff use it through the trial I'll keep paying; the Show client screen is the bit I'd show other owners.",
+  "objection": "My register works and my staff know it. If my manager and the boys at the desk go back to the diary after two weeks, I am paying Rs 2,000 a month for an app only I open.",
+  "would_change_my_mind": "If my staff are still writing in the register instead of the app at the end of the free month, I cancel.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 2999,
+  "price_too_expensive": 5000
+}

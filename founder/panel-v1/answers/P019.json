@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "It is the middle of the wedding season and my diary and phone are working. I am not moving my bookings into a new app now, when one mistake means two families on the same date. Talk to me in the off months.",
+  "objection": "What if the app loses my bookings or my phone is lost or stolen? My diary never runs out of charge, and I can't risk one wrong date in season.",
+  "would_change_my_mind": "Come back in the off season. Show me that my bookings are backed up and still there if I lose the phone, and let me print or export the whole calendar so I can keep the paper diary going alongside it for the first few months.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 2999,
+  "price_too_expensive": 5000
+}

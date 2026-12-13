@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "My register has never let me down in years, and I am not handing every family's name, phone number and payment details to a small company I have never heard of. The free month is nice, but the money was never the problem.",
+  "objection": "Who are you people, and where does my customers' data actually go? If you shut down next year or someone leaks my client list to the hall down the road, that is my reputation finished, not yours.",
+  "would_change_my_mind": "Seeing it running for a full season at a hall owner I personally know in Kanpur, with that owner telling me face to face that nothing went wrong, plus a written agreement on who owns and can see my data.",
+  "price_too_cheap": 299,
+  "price_cheap": 799,
+  "price_expensive": 2500,
+  "price_too_expensive": 5000
+}

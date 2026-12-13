@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "I have one hall, my diary and phone cost me nothing, and I have not double-booked anyone in years. Rs 1,499 every month is about Rs 18,000 a year for something my diary already does. I might let you set it up free, but I would not keep paying once the free month ends.",
+  "objection": "Rs 1,499 a month, every month, for one hall, when the diary is free. And if your company shuts down or my phone is lost, where are my bookings and advances? The diary I can hold in my hand.",
+  "would_change_my_mind": "A one-hall price of around Rs 499 a month, or a one-time fee, and a printed copy of my bookings every week so I am never stuck without the app.",
+  "price_too_cheap": 99,
+  "price_cheap": 399,
+  "price_expensive": 899,
+  "price_too_expensive": 1499
+}

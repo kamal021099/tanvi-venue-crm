@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I am not handing every family's name, phone number and payment details to an app from a company I have never heard of, least of all in the middle of wedding season. My register and WhatsApp work well enough, and I won't change anything until my nephew or our CA has looked at it.",
+  "objection": "Who are these people, where does my customers' data go, and what happens to my bookings if the company shuts down or the app stops working on a wedding day?",
+  "would_change_my_mind": "If my CA or nephew checked it and said it was safe, and another hall owner I know in town was already using it, I would try it in the off-season.",
+  "price_too_cheap": 299,
+  "price_cheap": 799,
+  "price_expensive": 1999,
+  "price_too_expensive": 3500
+}

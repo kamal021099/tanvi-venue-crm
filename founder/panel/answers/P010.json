@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "My big worry was who would type in all my old bookings and rates, and they say they will do it and check it against my register, so I lose nothing by trying it free for a month in the off-season. Rs 1,499 is less than what one wrong double-booking costs me in a single shaadi season.",
+  "objection": "I live on WhatsApp and my own phone; if this app means opening one more thing every time a family calls, I will stop using it by the second week and go back to my register.",
+  "would_change_my_mind": "If the quotes and receipts do not actually go out on WhatsApp in one tap, or if the free setup is only for Kanpur and I have to pay and enter everything myself, I would not take it.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 2999,
+  "price_too_expensive": 5000
+}

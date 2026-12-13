@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My register has never let me double-book in years, and right now it's peak season, so I'm not putting my staff through a new app. Rs 1,499 is nothing to me, but my staff's time and a wrong entry on a wedding date cost a lot more.",
+  "objection": "My staff are not good with apps. If someone doesn't enter a booking on the phone, or enters it wrong, the app will say the date is free when it isn't, and then I have two families at my gate.",
+  "would_change_my_mind": "See it running in another Kanpur hall owner's venue through a full season without a clash, and have your person set it up in my off-season so my manager only has to use it and I can watch the advance alerts myself.",
+  "price_too_cheap": 300,
+  "price_cheap": 800,
+  "price_expensive": 3000,
+  "price_too_expensive": 5000
+}

@@ -56,9 +56,9 @@ export function ArtTile({ art, label, className }: { art: Art; label?: string; c
         </defs>
         <rect width="100%" height="100%" fill="url(#mandala)" />
       </svg>
-      <Icon className="relative text-white/90 drop-shadow" size={56} strokeWidth={1.4} />
+      <Icon className="relative text-white/90 drop-shadow" size={56} strokeWidth={1.4} aria-hidden />
       {label && (
-        <span className="absolute bottom-2 left-2 rounded-full bg-black/30 px-2 py-0.5 text-[10px] font-medium text-white">
+        <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2 py-0.5 text-xs font-medium text-white">
           {label}
         </span>
       )}
@@ -131,19 +131,22 @@ export function Visual({
         />
       )}
       {current.kind === "stock" && showSampleTag && (
-        <span className="absolute bottom-2 left-2 rounded-full bg-black/40 px-2 py-0.5 text-[10px] font-medium text-white">
+        <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2 py-0.5 text-xs font-medium text-white">
           Sample photo
         </span>
       )}
       {sources.length > 1 && (
         <>
-          <button onClick={go(-1)} className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/35 p-1.5 text-white" aria-label="Previous photo">
-            <ChevronLeft size={18} />
+          <button type="button" onClick={go(-1)} className="absolute left-1.5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white transition-colors duration-150 hover:bg-black/65" aria-label={`Previous photo of ${alt}`}>
+            <ChevronLeft size={20} aria-hidden />
           </button>
-          <button onClick={go(1)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/35 p-1.5 text-white" aria-label="Next photo">
-            <ChevronRight size={18} />
+          <button type="button" onClick={go(1)} className="absolute right-1.5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white transition-colors duration-150 hover:bg-black/65" aria-label={`Next photo of ${alt}`}>
+            <ChevronRight size={20} aria-hidden />
           </button>
-          <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1">
+          <span className="sr-only" aria-live="polite">
+            Photo {idx + 1} of {sources.length}
+          </span>
+          <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1" aria-hidden>
             {sources.map((src, n) => (
               <span key={src.kind === "upload" ? src.id : src.url} className={cn("h-1.5 w-1.5 rounded-full", n === idx ? "bg-white" : "bg-white/50")} />
             ))}

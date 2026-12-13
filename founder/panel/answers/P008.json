@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "We are in the middle of the wedding season and my desk cannot take a new system right now, even a free one. The price is nothing for us; the problem is my staff's attention and the risk of a mistake on a booked date.",
+  "objection": "Who will enter all my existing bookings and rates, and what if your entry does not match my register in peak season and two families get the same date?",
+  "would_change_my_mind": "Come back in the off months (March or July) with someone who sits at my desk, loads my register themselves and shows me every date matches before I stop trusting the paper.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 4000,
+  "price_too_expensive": 8000
+}

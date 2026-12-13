@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { addDays } from "date-fns";
-import { Phone, Plus } from "lucide-react";
-import { Button, Card, Empty, Field, Input, Select, Sheet, StatusBadge, Textarea } from "@/components/ui";
+import { CalendarClock, Inbox, MessageCircle, Phone, Plus, XCircle } from "lucide-react";
+import { Button, buttonClass, Card, Chips, Empty, Field, Input, PageTitle, Select, Sheet, StatusBadge, Textarea } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import type { Enquiry, EnquirySource, EnquiryStatus } from "@/lib/types";
 import { cn, shortDate, waLink, ymd } from "@/lib/utils";
 
 const filters: ("open" | EnquiryStatus)[] = ["open", "new", "quoted", "pencil", "booked", "lost"];
 const SOURCES: EnquirySource[] = ["call", "walk-in", "whatsapp", "referral", "instagram", "marketplace"];
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function EnquiriesPage() {
   const { enquiries, updateEnquiry } = useStore();
@@ -24,73 +25,93 @@ export default function EnquiriesPage() {
 
   return (
     <div>
-      <div className="mt-3 flex items-center justify-between">
-        <h1 className="font-serif text-xl font-semibold">Enquiries</h1>
-        <Button onClick={() => setAdding(true)} className="px-3 py-2">
-          <Plus size={16} /> Add
-        </Button>
-      </div>
-      <div className="mt-3 flex gap-2 overflow-x-auto">
-        {filters.map((f) => (
-          <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className={cn(
-              "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium capitalize",
-              filter === f ? "border-maroon bg-maroon text-white" : "border-line bg-white text-ink-soft",
-            )}
-          >
-            {f}
-          </button>
-        ))}
+      <PageTitle
+        action={
+          <Button onClick={() => setAdding(true)} size="sm">
+            <Plus size={18} aria-hidden /> Add enquiry
+          </Button>
+        }
+      >
+        Enquiries
+      </PageTitle>
+      <div className="mt-3">
+        <Chips label="Show" options={filters} value={filter} onChange={setFilter} render={cap} />
       </div>
 
       <div className="mt-3 space-y-2">
-        {list.map((e) => (
-          <Card key={e.id} className="p-3">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="truncate font-medium">{e.name}</p>
-                <p className="text-xs text-ink-soft">
-                  {e.eventType}
-                  {e.eventDate && ` · ${shortDate(e.eventDate)}`}
-                  {e.guests && ` · ${e.guests} guests`} · via {e.source}
-                </p>
+        {list.map((e) => {
+          const openLead = e.status !== "lost" && e.status !== "booked";
+          return (
+            <Card key={e.id} className="p-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate font-medium">{e.name}</p>
+                  <p className="text-sm text-ink-soft">
+                    {e.eventType}
+                    {e.eventDate && ` · ${shortDate(e.eventDate)}`}
+                    {e.guests && ` · ${e.guests} guests`} · via {e.source}
+                  </p>
+                </div>
+                <StatusBadge status={e.status} />
               </div>
-              <StatusBadge status={e.status} />
-            </div>
-            {e.notes && <p className="mt-2 text-xs text-ink">{e.notes}</p>}
-            {e.nextCallOn && e.status !== "lost" && e.status !== "booked" && (
-              <p className={cn("mt-2 text-xs", e.nextCallOn <= today ? "font-semibold text-maroon" : "text-ink-soft")}>
-                Next call: {e.nextCallOn < today ? `overdue (${shortDate(e.nextCallOn)})` : e.nextCallOn === today ? "today" : shortDate(e.nextCallOn)}
-              </p>
-            )}
-            <div className="mt-3 flex flex-wrap gap-2">
-              <a href={`tel:${e.phone}`} className="inline-flex items-center gap-1 rounded-full bg-cream px-3 py-1.5 text-xs font-medium text-maroon">
-                <Phone size={12} /> Call
-              </a>
-              <a href={waLink(e.phone, `Namaste ${e.name}, `)} target="_blank" rel="noreferrer" className="rounded-full bg-cream px-3 py-1.5 text-xs font-medium text-[#1f9d55]">
-                WhatsApp
-              </a>
-              {(e.status === "new" || e.status === "quoted") && (
-                <Link href={`/new?enquiry=${e.id}`} className="rounded-full bg-maroon px-3 py-1.5 text-xs font-medium text-white">
-                  Quote & hold
-                </Link>
+              {e.notes && <p className="mt-2 text-sm text-ink">{e.notes}</p>}
+              {e.nextCallOn && openLead && (
+                <p
+                  className={cn(
+                    "mt-2 inline-flex items-center gap-1.5 text-sm",
+                    e.nextCallOn <= today ? "font-semibold text-danger-ink" : "text-ink-soft",
+                  )}
+                >
+                  <CalendarClock size={16} aria-hidden />
+                  Next call:{" "}
+                  {e.nextCallOn < today ? `overdue (${shortDate(e.nextCallOn)})` : e.nextCallOn === today ? "today" : shortDate(e.nextCallOn)}
+                </p>
               )}
-              {e.status !== "lost" && e.status !== "booked" && (
-                <>
-                  <button onClick={() => updateEnquiry(e.id, { nextCallOn: ymd(addDays(new Date(), 2)) })} className="rounded-full bg-cream px-3 py-1.5 text-xs font-medium text-ink-soft">
-                    Call in 2 days
-                  </button>
-                  <button onClick={() => updateEnquiry(e.id, { status: "lost", nextCallOn: undefined })} className="rounded-full bg-cream px-3 py-1.5 text-xs font-medium text-ink-soft">
-                    Mark lost
-                  </button>
-                </>
-              )}
-            </div>
-          </Card>
-        ))}
-        {list.length === 0 && <Empty>No enquiries here.</Empty>}
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a href={`tel:${e.phone}`} className={cn(buttonClass("secondary", "sm"), "rounded-full")} aria-label={`Call ${e.name}`}>
+                  <Phone size={16} aria-hidden /> Call
+                </a>
+                <a
+                  href={waLink(e.phone, `Namaste ${e.name}, `)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cn(buttonClass("secondary", "sm"), "rounded-full text-whatsapp")}
+                  aria-label={`WhatsApp ${e.name}`}
+                >
+                  <MessageCircle size={16} aria-hidden /> WhatsApp
+                </a>
+                {(e.status === "new" || e.status === "quoted") && (
+                  <Link href={`/new?enquiry=${e.id}`} className={cn(buttonClass("primary", "sm"), "rounded-full")}>
+                    Quote & hold
+                  </Link>
+                )}
+                {openLead && (
+                  <>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="rounded-full"
+                      onClick={() => updateEnquiry(e.id, { nextCallOn: ymd(addDays(new Date(), 2)) })}
+                    >
+                      Call in 2 days
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="rounded-full"
+                      onClick={() => {
+                        if (confirm(`Mark ${e.name} as lost?`)) updateEnquiry(e.id, { status: "lost", nextCallOn: undefined });
+                      }}
+                    >
+                      <XCircle size={16} aria-hidden /> Mark lost
+                    </Button>
+                  </>
+                )}
+              </div>
+            </Card>
+          );
+        })}
+        {list.length === 0 && <Empty icon={Inbox}>No enquiries here.</Empty>}
       </div>
 
       <Sheet open={adding} onClose={() => setAdding(false)} title="New enquiry">
@@ -113,27 +134,41 @@ function AddEnquiry({ onDone }: { onDone: () => void }) {
     nextCallOn: ymd(addDays(new Date(), 1)),
     notes: "",
   });
+  const [tried, setTried] = useState(false);
   const set = (patch: Partial<typeof form>) => setForm((f) => ({ ...f, ...patch }));
-  const valid = form.name.trim() && form.phone.replace(/\D/g, "").length >= 10;
+  const nameError = !form.name.trim() ? "Enter the client's name." : null;
+  const phoneError = form.phone.replace(/\D/g, "").length < 10 ? "Enter a 10-digit mobile number." : null;
 
   return (
-    <div className="space-y-3">
-      <Field label="Name">
-        <Input value={form.name} onChange={(e) => set({ name: e.target.value })} />
+    <form
+      className="space-y-3"
+      noValidate
+      onSubmit={(ev) => {
+        ev.preventDefault();
+        setTried(true);
+        if (nameError || phoneError) return;
+        addEnquiry({ ...form, eventDate: form.eventDate || undefined });
+        onDone();
+      }}
+    >
+      <Field label="Name" error={tried && nameError}>
+        <Input autoComplete="name" value={form.name} onChange={(e) => set({ name: e.target.value })} aria-invalid={tried && !!nameError} />
       </Field>
-      <div className="grid grid-cols-2 gap-2">
-        <Field label="Mobile">
-          <Input inputMode="tel" value={form.phone} onChange={(e) => set({ phone: e.target.value })} />
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Mobile" error={tried && phoneError}>
+          <Input type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={(e) => set({ phone: e.target.value })} aria-invalid={tried && !!phoneError} />
         </Field>
         <Field label="Source">
           <Select value={form.source} onChange={(e) => set({ source: e.target.value as EnquirySource })}>
             {SOURCES.map((s) => (
-              <option key={s}>{s}</option>
+              <option key={s} value={s}>
+                {cap(s)}
+              </option>
             ))}
           </Select>
         </Field>
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-3">
         <Field label="Event">
           <Input value={form.eventType} onChange={(e) => set({ eventType: e.target.value })} />
         </Field>
@@ -141,7 +176,7 @@ function AddEnquiry({ onDone }: { onDone: () => void }) {
           <Input inputMode="numeric" value={form.guests ?? ""} onChange={(e) => set({ guests: Number(e.target.value.replace(/\D/g, "")) || undefined })} />
         </Field>
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-3">
         <Field label="Event date">
           <Input type="date" value={form.eventDate} onChange={(e) => set({ eventDate: e.target.value })} />
         </Field>
@@ -152,16 +187,9 @@ function AddEnquiry({ onDone }: { onDone: () => void }) {
       <Field label="Notes">
         <Textarea rows={2} value={form.notes} onChange={(e) => set({ notes: e.target.value })} />
       </Field>
-      <Button
-        className="w-full"
-        disabled={!valid}
-        onClick={() => {
-          addEnquiry({ ...form, eventDate: form.eventDate || undefined });
-          onDone();
-        }}
-      >
+      <Button type="submit" className="w-full">
         Save enquiry
       </Button>
-    </div>
+    </form>
   );
 }

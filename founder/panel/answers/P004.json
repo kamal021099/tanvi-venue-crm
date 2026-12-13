@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "It's the middle of wedding season and I'm not touching how my bookings run right now, even if it's free. It's not a bad idea, especially the advance alerts and the discount limit for staff, but call me after February.",
+  "objection": "If the app goes down or my phone is lost on a wedding day, I'm stuck with no list of who is booked. With the register I can at least open the book and look.",
+  "would_change_my_mind": "If someone came back in the off-season and showed me it working inside WhatsApp, with my bookings still there after switching phones, I would put it alongside the register for a month.",
+  "price_too_cheap": 299,
+  "price_cheap": 799,
+  "price_expensive": 2500,
+  "price_too_expensive": 4000
+}

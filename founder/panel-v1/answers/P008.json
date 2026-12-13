@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "It is the middle of wedding season and my desk is running flat out. I am not moving my register and staff onto a new app now, even with a free month. Come to me in the off months and I will look.",
+  "objection": "You say you will load my rates and bookings, but in season nobody here has time to sit with you, check every entry and train the staff. If one date goes in wrong and two families turn up, my name is ruined, not yours.",
+  "would_change_my_mind": "Start in the off months. Load and check every existing booking against my register yourselves, and let me run the paper register alongside it for a month before I trust it.",
+  "price_too_cheap": 300,
+  "price_cheap": 999,
+  "price_expensive": 2999,
+  "price_too_expensive": 5000
+}

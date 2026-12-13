@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Yara",
+  "age": 56,
+  "segment": "Two-to-three hall owner with a manager",
+  "income": 3421000,
+  "behaviour": "Register loyalist",
+  "behaviour_how": "Has run bookings in the same diary for years and trusts it more than any phone app.",
+  "objection": "My register works and my staff know it",
+  "habit": "you note pencil holds in a diary and chase advances by phone"
+ },
+ {
+  "id": "P002",
+  "name": "Clara",
+  "age": 55,
+  "segment": "Two-to-three hall owner with a manager",
+  "income": 3777000,
+  "behaviour": "WhatsApp-native",
+  "behaviour_how": "Does most business on WhatsApp and would try anything that works inside it.",
+  "objection": "Who will enter all my existing bookings and rates?",
+  "habit": "you take most booking calls on your own mobile"
+ },
+ {
+  "id": "P003",
+  "name": "Yusuf",
+  "age": 44,
+  "segment": "Single-hall owner-operator",
+  "income": 828000,
+  "behaviour": "Price-sensitive",
+  "behaviour_how": "Asks the cheapest price first and compares with free options.",
+  "objection": "What if the app loses my bookings or the phone is lost?",
+  "habit": "you note pencil holds in a diary and chase advances by phone"
+ },
+ {
+  "id": "P004",
+  "name": "Freya",
+  "age": 37,
+  "segment": "Single-hall owner-operator",
+  "income": 1279000,
+  "behaviour": "WhatsApp-native",
+  "behaviour_how": "Does most business on WhatsApp and would try anything that works inside it.",
+  "objection": "What if the app loses my bookings or the phone is lost?",
+  "habit": "the wedding season (Nov to Feb, Apr to Jun) keeps you busy and unwilling to try new things"
+ },
+ {
+  "id": "P005",
+  "name": "Diego",
+  "age": 37,
+  "segment": "Single-hall owner-operator",
+  "income": 1130000,
+  "behaviour": "Relies on a nephew or accountant",
+  "behaviour_how": "Would only decide after a trusted relative or CA approves it.",
+  "objection": "I do not trust an unknown small company with my customers' details",
+  "habit": "you take most booking calls on your own mobile"
+ },
+ {
+  "id": "P006",
+  "name": "Lina",
+  "age": 41,
+  "segment": "Manager or family member who runs the desk",
+  "income": 648000,
+  "behaviour": "Relies on a nephew or accountant",
+  "behaviour_how": "Would only decide after a trusted relative or CA approves it.",
+  "objection": "I do not trust an unknown small company with my customers' details",
+  "habit": "the wedding season (Nov to Feb, Apr to Jun) keeps you busy and unwilling to try new things"
+ },
+ {
+  "id": "P007",
+  "name": "Andre",
+  "age": 43,
+  "segment": "Two-to-three hall owner with a manager",
+  "income": 1835000,
+  "behaviour": "Register loyalist",
+  "behaviour_how": "Has run bookings in the same diary for years and trusts it more than any phone app.",
+  "objection": "I do not trust an unknown small company with my customers' details",
+  "habit": "you take most booking calls on your own mobile"
+ },
+ {
+  "id": "P008",
+  "name": "Elle",
+  "age": 54,
+  "segment": "Manager or family member who runs the desk",
+  "income": 468000,
+  "behaviour": "Busy-season skeptic",
+  "behaviour_how": "Will not change anything in the wedding season, only in the off months.",
+  "objection": "Who will enter all my existing bookings and rates?",
+  "habit": "the wedding season (Nov to Feb, Apr to Jun) keeps you busy and unwilling to try new things"
+ },
+ {
+  "id": "P009",
+  "name": "Elena",
+  "age": 50,
+  "segment": "Single-hall owner-operator",
+  "income": 1374000,
+  "behaviour": "Early adopter",
+  "behaviour_how": "Likes trying new apps and shows them to other owners.",
+  "objection": "My register works and my staff know it",
+  "habit": "you note pencil holds in a diary and chase advances by phone"
+ },
+ {
+  "id": "P010",
+  "name": "Rosa",
+  "age": 32,
+  "segment": "Single-hall owner-operator",
+  "income": 736000,
+  "behaviour": "WhatsApp-native",
+  "behaviour_how": "Does most business on WhatsApp and would try anything that works inside it.",
+  "objection": "Who will enter all my existing bookings and rates?",
+  "habit": "you take most booking calls on your own mobile"
+ },
+ {
+  "id": "P011",
+  "name": "Mira",
+  "age": 44,
+  "segment": "Two-to-three hall owner with a manager",
+  "income": 3806000,
+  "behaviour": "WhatsApp-native",
+  "behaviour_how": "Does most business on WhatsApp and would try anything that works inside it.",
+  "objection": "My staff are not good with apps",
+  "habit": "the wedding season (Nov to Feb, Apr to Jun) keeps you busy and unwilling to try new things"
+ },
+ {
+  "id": "P012",
+  "name": "Luca",
+  "age": 50,
+  "segment": "Two-to-three hall owner with a manager",
+  "income": 2338000,
+  "behaviour": "Early adopter",
+  "behaviour_how": "Likes trying new apps and shows them to other owners.",
+  "objection": "Will it work when internet is poor?",
+  "habit": "you take most booking calls on your own mobile"
+ },
+ {
+  "id": "P013",
+  "name": "Victor",
+  "age": 45,
+  "segment": "Single-hall owner-operator",
+  "income": 781000,
+  "behaviour": "Owner who fears staff leakage",
+  "behaviour_how": "Worries staff give discounts or take cash that never reaches the books.",
+  "objection": "My register works and my staff know it",
+  "habit": "you note pencil holds in a diary and chase advances by phone"
+ },
+ {
+  "id": "P014",
+  "name": "Seth",
+  "age": 56,
+  "segment": "Manager or family member who runs the desk",
+  "income": 431000,
+  "behaviour": "Register loyalist",
+  "behaviour_how": "Has run bookings in the same diary for years and trusts it more than any phone app.",
+  "objection": "My staff are not good with apps",
+  "habit": "families visit in person to see the hall and haggle on the rate"
+ },
+ {
+  "id": "P015",
+  "name": "Selin",
+  "age": 50,
+  "segment": "Two-to-three hall owner with a manager",
+  "income": 2810000,
+  "behaviour": "Price-sensitive",
+  "behaviour_how": "Asks the cheapest price first and compares with free options.",
+  "objection": "Who will enter all my existing bookings and rates?",
+  "habit": "you note pencil holds in a diary and chase advances by phone"
+ },
+ {
+  "id": "P016",
+  "name": "Kira",
+  "age": 33,
+  "segment": "Two-to-three hall owner with a manager",
+  "income": 2675000,
+  "behaviour": "Price-sensitive",
+  "behaviour_how": "Asks the cheapest price first and compares with free options.",
+  "objection": "My staff are not good with apps",
+  "habit": "families visit in person to see the hall and haggle on the rate"
+ },
+ {
+  "id": "P017",
+  "name": "Ivy",
+  "age": 58,
+  "segment": "Single-hall owner-operator",
+  "income": 1452000,
+  "behaviour": "Owner who fears staff leakage",
+  "behaviour_how": "Worries staff give discounts or take cash that never reaches the books.",
+  "objection": "Rs per month is a cost I can avoid",
+  "habit": "families visit in person to see the hall and haggle on the rate"
+ },
+ {
+  "id": "P018",
+  "name": "Rafael",
+  "age": 57,
+  "segment": "Single-hall owner-operator",
+  "income": 1030000,
+  "behaviour": "Owner who fears staff leakage",
+  "behaviour_how": "Worries staff give discounts or take cash that never reaches the books.",
+  "objection": "Who will enter all my existing bookings and rates?",
+  "habit": "you note pencil holds in a diary and chase advances by phone"
+ },
+ {
+  "id": "P019",
+  "name": "Talia",
+  "age": 56,
+  "segment": "Single-hall owner-operator",
+  "income": 1100000,
+  "behaviour": "Busy-season skeptic",
+  "behaviour_how": "Will not change anything in the wedding season, only in the off months.",
+  "objection": "What if the app loses my bookings or the phone is lost?",
+  "habit": "you note pencil holds in a diary and chase advances by phone"
+ },
+ {
+  "id": "P020",
+  "name": "Aisha",
+  "age": 32,
+  "segment": "Single-hall owner-operator",
+  "income": 1014000,
+  "behaviour": "Register loyalist",
+  "behaviour_how": "Has run bookings in the same diary for years and trusts it more than any phone app.",
+  "objection": "My staff are not good with apps",
+  "habit": "the wedding season (Nov to Feb, Apr to Jun) keeps you busy and unwilling to try new things"
+ }
+]

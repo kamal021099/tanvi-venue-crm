@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "My register has never lost a booking or leaked a family's number, and I take the calls myself on my own mobile anyway. I am not handing my rates, my bookings and my customers' details to a company I have never heard of just because the first month is free.",
+  "objection": "Who are these people? If they shut down or the app goes down on a wedding season Saturday, or they sell my customers' numbers to some decorator, I lose my business and my name. The diary sits in my drawer; I know where it is.",
+  "would_change_my_mind": "Seeing it running for a year at a hall owner I personally know in my city, with my data staying mine and a printable backup so the register still works if the app fails.",
+  "price_too_cheap": 299,
+  "price_cheap": 799,
+  "price_expensive": 1999,
+  "price_too_expensive": 3500
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "With two or three halls that is four to six thousand a month, and my register plus WhatsApp costs nothing. My manager and staff will not keep an app updated, so after the free month it would just sit there while I still pay.",
+  "objection": "My staff are not good with apps. If they don't enter the bookings, the calendar is wrong and I am paying for nothing.",
+  "would_change_my_mind": "One flat low price for all my halls, under a thousand a month, and someone who trains my manager in person and checks back after a month that the staff are actually using it.",
+  "price_too_cheap": 99,
+  "price_cheap": 499,
+  "price_expensive": 999,
+  "price_too_expensive": 1999
+}

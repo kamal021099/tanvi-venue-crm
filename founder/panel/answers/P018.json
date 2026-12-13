@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Every discount and advance pinging my phone, and staff not being able to cut the rate without my say, is the thing I actually lose sleep over. You enter my bookings yourselves, I pay nothing until a full month runs live, and Rs 1,499 is nothing next to one wrong discount, so I will try it while keeping my diary going.",
+  "objection": "If a family hands cash to my manager and he never enters it in the app, no alert comes to me. The app only catches what staff choose to put in it, and those are the people I am worried about.",
+  "would_change_my_mind": "If in the first month the app's numbers do not match my register, or I find a booking or advance that never showed up on my phone, I stop and go back to the diary.",
+  "price_too_cheap": 299,
+  "price_cheap": 999,
+  "price_expensive": 3500,
+  "price_too_expensive": 7000
+}
